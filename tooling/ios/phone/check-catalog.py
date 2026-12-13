@@ -118,7 +118,7 @@ def diagnostics_constants(source):
 
 
 def export_android(root, kotlinc, java):
-    android = root / 'app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone'
+    android = root / 'app/android/app/src/main/kotlin/io/github/bilibilichengbuwan/yusea_go/phone'
     constants = diagnostics_constants((android / 'DiagnosticsTool.kt').read_text(encoding='utf-8'))
     with tempfile.TemporaryDirectory(prefix='ios-phone-catalog-') as directory:
         temporary = pathlib.Path(directory)
