@@ -83,7 +83,7 @@ if compiled.returncode != 0:
 records = []
 for case in args.case or ['pending-stop', 'stop-before-activity', 'rejected-stop', 'completed-decision']:
     command = ['java', '-cp', str(jar) + os.pathsep + str(stdlib),
-               'io.github.ccch1mneyyy.dsh_app.runtime.LaunchStopProbeKt', case]
+               'io.github.bilibilichengbuwan.yusea_go.runtime.LaunchStopProbeKt', case]
     result = subprocess.run(command, text=True, capture_output=True, timeout=10)
     (out / f'{case}.stdout.log').write_text(result.stdout)
     (out / f'{case}.stderr.log').write_text(result.stderr)

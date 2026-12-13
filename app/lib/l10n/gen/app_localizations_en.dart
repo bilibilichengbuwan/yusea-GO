@@ -35301,4 +35301,259 @@ class L10nEn extends L10n {
   @override
   String get workspaceRecoveryFailed =>
       'Operation didn’t finish. Check engine status and logs; this page reflects the active mode.';
+
+  @override
+  String get yuseaLiquidGlass => 'Liquid glass';
+
+  @override
+  String get yuseaLiquidGlassSubtitle => 'Turn off for a flatter, lower-power interface material';
+
+  @override
+  String get yuseaLocalCancel => 'Cancel download';
+
+  @override
+  String get yuseaLocalContext => 'Context length';
+
+  @override
+  String get yuseaLocalDelete => 'Delete model';
+
+  @override
+  String get yuseaLocalDownload => 'Download';
+
+  @override
+  String yuseaLocalDownloadFailed(String error) {
+    return 'Download failed: $error';
+  }
+
+  @override
+  String get yuseaLocalEmptySearch => 'No models with GGUF files were found';
+
+  @override
+  String get yuseaLocalFiles => 'Model files';
+
+  @override
+  String get yuseaLocalGpuLayers => 'GPU layers';
+
+  @override
+  String yuseaLocalInferenceFailed(String error) {
+    return 'Inference failed: $error';
+  }
+
+  @override
+  String get yuseaLocalInstalled => 'Downloaded';
+
+  @override
+  String get yuseaLocalLoad => 'Load';
+
+  @override
+  String get yuseaLocalLoaded => 'Loaded';
+
+  @override
+  String get yuseaLocalMaxTokens => 'Max output';
+
+  @override
+  String get yuseaLocalModelScope => 'ModelScope';
+
+  @override
+  String get yuseaLocalModels => 'Local models';
+
+  @override
+  String get yuseaLocalModelsSubtitle => 'Download GGUF models from ModelScope and run them on this phone';
+
+  @override
+  String get yuseaLocalNoInstalled => 'No models downloaded yet';
+
+  @override
+  String get yuseaLocalPause => 'Pause';
+
+  @override
+  String yuseaLocalProgress(int percent) {
+    return '$percent% downloaded';
+  }
+
+  @override
+  String get yuseaLocalPromptHint => 'Type a sentence to test the local model';
+
+  @override
+  String get yuseaLocalRecommended => 'Recommended models';
+
+  @override
+  String get yuseaLocalRegister => 'Register as provider';
+
+  @override
+  String get yuseaLocalRegistered => 'Registered as a model provider';
+
+  @override
+  String get yuseaLocalResume => 'Resume';
+
+  @override
+  String get yuseaLocalSearch => 'Search';
+
+  @override
+  String get yuseaLocalSearchHint => 'Search models, for example Qwen3 4B GGUF';
+
+  @override
+  String yuseaLocalServerRunning(int port) {
+    return 'Local service running · 127.0.0.1:$port';
+  }
+
+  @override
+  String get yuseaLocalServerStopped => 'Local service is not running';
+
+  @override
+  String get yuseaLocalTemperature => 'Temperature';
+
+  @override
+  String get yuseaLocalTest => 'Test chat';
+
+  @override
+  String get yuseaLocalUnload => 'Unload';
+
+  @override
+  String get yuseaProviderCatalog => 'Model provider catalog';
+
+  @override
+  String get yuseaProviderCatalogSubtitle => 'Search presets or add your own compatible endpoint';
+
+  @override
+  String get yuseaProviderCustom => 'Custom provider';
+
+  @override
+  String get yuseaProviderDirectTest => 'Direct test';
+
+  @override
+  String get yuseaProviderDirectTestHint => 'Send one short message directly, without the local engine';
+
+  @override
+  String get yuseaProviderGemini => 'Gemini';
+
+  @override
+  String get yuseaProviderLocal => 'Local';
+
+  @override
+  String get yuseaProviderModelsLabel => 'Default models';
+
+  @override
+  String get yuseaProviderNeedsKey => 'Key required';
+
+  @override
+  String get yuseaProviderNoKey => 'No key needed';
+
+  @override
+  String get yuseaProviderNoResults => 'No matching providers';
+
+  @override
+  String yuseaProviderPresetCount(int count) {
+    return '$count presets';
+  }
+
+  @override
+  String get yuseaProviderSearch => 'Search providers, models, or hosts';
+
+  @override
+  String get yuseaProviderTestPrompt => 'Introduce yourself in one sentence.';
+
+  @override
+  String yuseaProviderTestResult(String text) {
+    return 'Reply: $text';
+  }
+
+  @override
+  String get yuseaProviderTestRunning => 'Requesting…';
+
+  @override
+  String get yuseaWechat => 'WeChat ClawBot';
+
+  @override
+  String get yuseaWechatAutoReply => 'Auto reply';
+
+  @override
+  String get yuseaWechatAutoReplyHint => 'Reply to your own messages with the currently available model';
+
+  @override
+  String get yuseaWechatBotId => 'Bot ID';
+
+  @override
+  String get yuseaWechatConfirmPin => 'Submit code';
+
+  @override
+  String get yuseaWechatConnected => 'Connected';
+
+  @override
+  String get yuseaWechatDisconnected => 'Not connected';
+
+  @override
+  String get yuseaWechatForeground => 'Background receiving';
+
+  @override
+  String get yuseaWechatForegroundHint =>
+      'Use a foreground service for long polling; otherwise receive only while the app is open';
+
+  @override
+  String get yuseaWechatLogin => 'QR sign-in';
+
+  @override
+  String yuseaWechatLoginFailed(String error) {
+    return 'Sign-in failed: $error';
+  }
+
+  @override
+  String get yuseaWechatLogout => 'Disconnect';
+
+  @override
+  String get yuseaWechatNoMessages => 'No messages yet';
+
+  @override
+  String get yuseaWechatPin => 'Numeric code';
+
+  @override
+  String get yuseaWechatPinHint => 'If WeChat shows a numeric code, enter the same digits here';
+
+  @override
+  String get yuseaWechatRecent => 'Recent messages';
+
+  @override
+  String get yuseaWechatRefreshQr => 'Refresh QR code';
+
+  @override
+  String get yuseaWechatRisk =>
+      'WeChat ClawBot is an official Tencent channel whose scope and limits may change. It is for private chat between you and your own AI assistant, not groups or bulk sending.';
+
+  @override
+  String get yuseaWechatSaveQr => 'Save QR code';
+
+  @override
+  String get yuseaWechatScanHint => 'Save the QR code, then use WeChat Scan → Album to recognize it and confirm';
+
+  @override
+  String get yuseaWechatScanned => 'Scanned. Confirm in WeChat';
+
+  @override
+  String get yuseaWechatSend => 'Send';
+
+  @override
+  String yuseaWechatSendFailed(String error) {
+    return 'Send failed: $error';
+  }
+
+  @override
+  String get yuseaWechatSessionPaused => 'The WeChat session is temporarily unavailable. Try again later';
+
+  @override
+  String get yuseaWechatShareQr => 'Share QR code';
+
+  @override
+  String get yuseaWechatSubtitle => 'Connect your own WeChat ClawBot by QR code';
+
+  @override
+  String get yuseaWechatTest => 'Test send';
+
+  @override
+  String get yuseaWechatTestHint => 'Send a message to your own ClawBot conversation';
+
+  @override
+  String get yuseaWechatUserId => 'WeChat user ID';
+
+  @override
+  String get yuseaWechatWaiting => 'Waiting for scan';
 }

@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:dsh_app/phone/operator/phone_operator_credentials.dart';
+import 'package:dsh_app/state/provider_catalog.dart' show YuseaProviderProtocol;
 import 'package:dsh_app/state/providers_state.dart';
 import 'package:dsh_app/ui/common/segmented_pill.dart';
 import 'package:dsh_app/ui/common/sheet_title_bar.dart';
@@ -874,7 +875,7 @@ void main() {
           tester.getRect(_field('名称')),
           tester.getRect(_field('Base URL')),
           tester.getRect(_field('API Key')),
-          tester.getRect(find.byType(SegmentedPill<ProviderApi>)),
+          tester.getRect(find.byType(SegmentedPill<YuseaProviderProtocol>)),
         ]) {
           expect(rect.left - card.left, moreOrLessEquals(SettingsMetrics.inset, epsilon: tol));
           expect(card.right - rect.right, moreOrLessEquals(SettingsMetrics.inset, epsilon: tol));

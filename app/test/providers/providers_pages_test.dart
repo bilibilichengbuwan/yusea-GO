@@ -69,6 +69,10 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('添加渠道'));
       await settle(tester);
+      // 添加渠道 opens the preset catalog; the blank form is its custom card.
+      expect(find.text('模型提供商目录'), findsWidgets);
+      await tester.tap(find.text('自定义提供商'));
+      await settle(tester);
       expect(find.byType(ProviderFormPage), findsOneWidget);
     });
 

@@ -22,6 +22,7 @@ import 'state/exec_host_bridge_state.dart' show execHostBridgeStatusProvider;
 import 'state/appearance_state.dart';
 import 'state/locale_state.dart';
 import 'state/notify_state.dart' show notifyChannelProvider;
+import 'state/settings_state.dart';
 import 'state/star_prompt.dart' show starPromptGateProvider, starPromptProvider;
 import 'state/talk_days_state.dart' show talkDaysProvider;
 import 'state/tile_style_state.dart';
@@ -36,6 +37,7 @@ import 'ui/shell/root_gate.dart';
 import 'ui/theme/theme.dart';
 import 'ui_config/ui_config_state.dart';
 import 'usage/usage_stats.dart';
+import 'wechat/wechat_state.dart';
 
 class DshApp extends ConsumerStatefulWidget {
   const DshApp({super.key, this.home});
@@ -231,6 +233,10 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       ref.listen(execHostBridgeStatusProvider, (_, _) {});
     }
     ref.watch(companionAlwaysOnOwnerProvider);
+    // WeChat ClawBot polling starts with the app when a binding exists; only
+    // the connected bit is watched here so message arrivals do not rebuild the
+    // whole app.
+    ref.watch(wechatProvider.select((s) => s.connected));
     // Each day the app is opened counts for 来过的日子, from the first launch on;
     // and the turns of 过去一年的对话 count from launch, before anything is sent.
     if (widget.home == null) {
@@ -272,7 +278,7 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     _themesFor(
       ref.watch(accentProvider),
       locale.languageCode == 'en',
-      performance.blur,
+      performance.blur && ref.watch(settingsProvider.select((s) => s.liquidGlassEnabled)),
       reduced,
       fluid,
       ref.watch(activeThemePackProvider),

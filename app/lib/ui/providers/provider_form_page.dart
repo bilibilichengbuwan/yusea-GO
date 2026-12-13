@@ -11,6 +11,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/provider_catalog.dart';
+import '../../state/provider_direct_client.dart';
+import '../../state/provider_keys.dart';
 import '../../state/providers_state.dart';
 import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
@@ -47,17 +50,21 @@ ProviderModelSpec _withModelDefaults(ProviderModelSpec spec) => ProviderModelSpe
 /// Protocol choices, in the adapter's order. 「兼容」 lives in the field label
 /// so all three labels fit one capsule without shrinking.
 const _protocols = [
-  PillSegment(ProviderApi.openaiCompletions, 'OpenAI'),
-  PillSegment(ProviderApi.anthropicMessages, 'Anthropic'),
-  PillSegment(ProviderApi.openaiResponses, 'Responses'),
+  PillSegment(YuseaProviderProtocol.openai, 'OpenAI'),
+  PillSegment(YuseaProviderProtocol.anthropic, 'Anthropic'),
+  PillSegment(YuseaProviderProtocol.gemini, 'Gemini'),
+  PillSegment(YuseaProviderProtocol.responses, 'Responses'),
 ];
 
 /// Pops with the provider id once saved.
 class ProviderFormPage extends ConsumerStatefulWidget {
-  const ProviderFormPage({super.key, this.existing});
+  const ProviderFormPage({super.key, this.existing, this.preset});
 
   /// Null to add a new provider.
   final CustomProvider? existing;
+
+  /// Catalog preset used to prefill a new provider.
+  final ProviderPreset? preset;
 
   @override
   ConsumerState<ProviderFormPage> createState() => _ProviderFormPageState();
@@ -76,11 +83,29 @@ class _HeaderDraft {
 }
 
 class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldPaste<ProviderFormPage> {
-  late final _name = TextEditingController(text: widget.existing?.displayName ?? '');
-  late final _baseUrl = TextEditingController(text: widget.existing?.baseUrl ?? '');
+  late final _name = TextEditingController(text: widget.existing?.displayName ?? widget.preset?.name ?? '');
+  late final _baseUrl = TextEditingController(text: widget.existing?.baseUrl ?? widget.preset?.baseUrl ?? '');
   final _key = TextEditingController();
-  late ProviderApi _api = widget.existing?.api ?? ProviderApi.openaiCompletions;
-  late List<ProviderModelSpec> _models = [...?widget.existing?.models];
+  late YuseaProviderProtocol _directProtocol =
+      widget.preset?.protocol ??
+      switch (widget.existing?.api) {
+        ProviderApi.anthropicMessages => YuseaProviderProtocol.anthropic,
+        ProviderApi.openaiResponses => YuseaProviderProtocol.responses,
+        _ =>
+          (widget.existing?.baseUrl.contains('generativelanguage.googleapis.com') ?? false)
+              ? YuseaProviderProtocol.gemini
+              : YuseaProviderProtocol.openai,
+      };
+  late ProviderApi _api = _directProtocol.engineApi;
+  late List<ProviderModelSpec> _models = [
+    ...?widget.existing?.models,
+    if (widget.existing == null)
+      for (final model in widget.preset?.models ?? const <String>[]) _withModelDefaults(ProviderModelSpec(id: model)),
+  ];
+  // A brand-new provider requires a key unless the preset says otherwise
+  // (keyless local servers); editing keeps the stored-key shape.
+  late bool _requiresKey =
+      widget.preset?.requiresKey ?? (widget.existing == null ? true : widget.existing!.apiKeyEnv != null);
   late final _headers = [
     for (final entry in (widget.existing?.headers ?? const <String, String>{}).entries)
       _HeaderDraft(entry.key, entry.value, locked: isReservedProviderHeader(entry.key)),
@@ -94,6 +119,8 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   bool _obscure = true;
   bool _saving = false;
   bool _discovering = false;
+  bool _directTesting = false;
+  String? _directResult;
 
   Map<_F, String> _errors = const {};
 
@@ -160,6 +187,8 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     _baseUrl.text,
     _key.text,
     _api.name,
+    _directProtocol.name,
+    _requiresKey,
     _headersSignature(),
     [for (final model in _models) model.toJson()],
   ]);
@@ -230,7 +259,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
   Future<void> _discover() async {
     FocusManager.instance.primaryFocus?.unfocus();
     final key = normalizeProviderKey(_key.text);
-    final keyError = !_isEdit && key.isEmpty
+    final keyError = !_isEdit && _requiresKey && key.isEmpty
         ? context.l10n.engineProviderKeyFirst
         : providerKeyError(key, required: false);
     final errors = <_F, String>{
@@ -314,12 +343,52 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
     setState(() => _models = [for (final m in _models) m.id == model.id ? edited : m]);
   }
 
+  Future<void> _directTest() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final key = normalizeProviderKey(_key.text);
+    final errors = <_F, String>{
+      _F.baseUrl: ?baseUrlError(_baseUrl.text),
+      _F.key: ?providerKeyError(key, required: !_isEdit && _requiresKey),
+      _F.headers: ?_headersError(),
+      if (_models.isEmpty) _F.models: context.l10n.engineProviderNeedModel,
+    };
+    _showErrors(errors);
+    if (errors.isNotEmpty) return;
+    final testPrompt = context.l10n.yuseaProviderTestPrompt;
+    final resultLabel = context.l10n.yuseaProviderTestResult;
+    setState(() {
+      _directTesting = true;
+      _directResult = null;
+    });
+    try {
+      final storedKey = key.isEmpty && _editing != null
+          ? (await ref.read(providerKeyVaultProvider).readAll())[_editing!.id] ?? ''
+          : key;
+      final text = await ProviderDirectClient().complete(
+        ProviderDirectRequest(
+          protocol: _directProtocol,
+          baseUrl: _baseUrlForRequest(_baseUrl.text, _api),
+          apiKey: storedKey,
+          model: _models.first.id,
+          headers: _headersForRequest() ?? const {},
+          maxTokens: 128,
+          messages: [ProviderChatMessage(role: 'user', content: testPrompt)],
+        ),
+      );
+      if (mounted) setState(() => _directResult = resultLabel(text.isEmpty ? 'OK' : text));
+    } catch (error) {
+      if (mounted) setState(() => _directResult = error.toString());
+    } finally {
+      if (mounted) setState(() => _directTesting = false);
+    }
+  }
+
   Future<void> _save() async {
     FocusManager.instance.primaryFocus?.unfocus();
     final key = normalizeProviderKey(_key.text);
     final errors = <_F, String>{
       _F.baseUrl: ?baseUrlError(_baseUrl.text),
-      _F.key: ?providerKeyError(key, required: !_isEdit),
+      _F.key: ?providerKeyError(key, required: !_isEdit && _requiresKey),
       _F.headers: ?_headersError(),
       if (_models.isEmpty) _F.models: context.l10n.engineProviderNeedModel,
     };
@@ -375,7 +444,7 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
       null => false,
     };
     final anthropic = _api == ProviderApi.anthropicMessages;
-    final busy = _saving || _discovering;
+    final busy = _saving || _discovering || _directTesting;
     final modelsMessage = _errors[_F.models] ?? _modelsError;
 
     final page = AppPage.list(
@@ -402,10 +471,15 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                     ),
                     FormFieldBlock(
                       label: l10n.engineProviderCompatibleProtocol,
-                      child: SegmentedPill<ProviderApi>(
+                      child: SegmentedPill<YuseaProviderProtocol>(
                         segments: _protocols,
-                        selected: _api,
-                        onChanged: busy ? null : (v) => setState(() => _api = v),
+                        selected: _directProtocol,
+                        onChanged: busy
+                            ? null
+                            : (v) => setState(() {
+                                _directProtocol = v;
+                                _api = v.engineApi;
+                              }),
                       ),
                     ),
                   ],
@@ -567,6 +641,31 @@ class _ProviderFormPageState extends ConsumerState<ProviderFormPage> with FieldP
                 onRemove: busy ? null : _remove,
                 message: modelsMessage,
               ),
+            ),
+            // Key policy and the direct (engine-free) connection test live
+            // below the model card so the primary fields keep their layout.
+            SettingsSection(
+              children: [
+                SettingsSwitchTile(
+                  icon: AppIcons.lock,
+                  tinted: false,
+                  title: l10n.yuseaProviderNeedsKey,
+                  subtitle: _requiresKey ? null : l10n.yuseaProviderNoKey,
+                  value: _requiresKey,
+                  onChanged: busy ? null : (v) => setState(() => _requiresKey = v),
+                ),
+                SettingsTile(
+                  icon: AppIcons.testConnection,
+                  tinted: false,
+                  title: _directTesting ? l10n.yuseaProviderTestRunning : l10n.yuseaProviderDirectTest,
+                  subtitle: _directResult ?? l10n.yuseaProviderDirectTestHint,
+                  chevron: false,
+                  trailing: _directTesting
+                      ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : null,
+                  onTap: busy ? null : _directTest,
+                ),
+              ],
             ),
             SmoothSize(
               duration: AppMotion.of(context, AppMotion.standard),

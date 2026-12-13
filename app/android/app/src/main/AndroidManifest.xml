@@ -342,6 +342,16 @@
                 android:value="Shows the user's floating assistant pet while their remote agent session runs" />
         </service>
 
+        <!-- Keeps WeChat iLink long polling alive while the user enables background receiving. -->
+        <service
+            android:name=".wechat.WechatBackgroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the user's WeChat ClawBot long-polling connection running in the background" />
+        </service>
+
         <!-- Keeps an active voice call running in the background (speech/VoiceCallService.kt). -->
         <service
             android:name=".speech.VoiceCallService"
@@ -376,7 +386,7 @@
             android:name=".phone.background.AdbPairingNotification$Receiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="io.github.ccch1mneyyy.dsh_app.PHONE_ADB_PAIR_CODE" />
+                <action android:name="io.github.bilibilichengbuwan.yusea_go.PHONE_ADB_PAIR_CODE" />
             </intent-filter>
         </receiver>
 

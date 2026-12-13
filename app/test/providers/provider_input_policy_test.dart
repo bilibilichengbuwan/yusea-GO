@@ -53,6 +53,11 @@ Future<void> _open(WidgetTester tester, FakeProviderBackend backend, {bool edit 
   await settle(tester);
   await tester.tap(find.text(edit ? 'open form' : '添加渠道'));
   await settle(tester);
+  if (!edit) {
+    // 添加渠道 opens the preset catalog first; the blank form is its custom card.
+    await tester.tap(find.text('自定义提供商'));
+    await settle(tester);
+  }
   expect(find.byType(ProviderFormPage), findsOneWidget);
 }
 

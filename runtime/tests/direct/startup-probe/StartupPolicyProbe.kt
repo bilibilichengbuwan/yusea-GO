@@ -1,4 +1,4 @@
-package io.github.ccch1mneyyy.dsh_app.runtime
+package io.github.bilibilichengbuwan.yusea_go.runtime
 
 import android.content.Context
 import android.os.Process as AndroidProcess

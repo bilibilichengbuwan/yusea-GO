@@ -22083,7 +22083,7 @@ abstract class L10n {
   /// No description provided for @hubAboutAuthor.
   ///
   /// In zh, this message translates to:
-  /// **'yusea-GO 原作者'**
+  /// **'上游项目（致谢）'**
   String get hubAboutAuthor;
 
   /// No description provided for @hubAboutWebsite.
@@ -40779,7 +40779,7 @@ abstract class L10n {
   /// No description provided for @shellOfficialAuthorSection.
   ///
   /// In zh, this message translates to:
-  /// **'作者本人主页 · {author}'**
+  /// **'上游项目 · {author}'**
   String shellOfficialAuthorSection(String author);
 
   /// No description provided for @shellOfficialChannelsContinue.
@@ -61249,6 +61249,480 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'操作未完成，请查看引擎状态和日志；当前模式以本页为准。'**
   String get workspaceRecoveryFailed;
+
+  /// No description provided for @yuseaLiquidGlass.
+  ///
+  /// In zh, this message translates to:
+  /// **'液态玻璃'**
+  String get yuseaLiquidGlass;
+
+  /// No description provided for @yuseaLiquidGlassSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭后使用更扁平、更省电的界面材质'**
+  String get yuseaLiquidGlassSubtitle;
+
+  /// No description provided for @yuseaLocalCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消下载'**
+  String get yuseaLocalCancel;
+
+  /// No description provided for @yuseaLocalContext.
+  ///
+  /// In zh, this message translates to:
+  /// **'上下文长度'**
+  String get yuseaLocalContext;
+
+  /// No description provided for @yuseaLocalDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除模型'**
+  String get yuseaLocalDelete;
+
+  /// No description provided for @yuseaLocalDownload.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载'**
+  String get yuseaLocalDownload;
+
+  /// No description provided for @yuseaLocalDownloadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败：{error}'**
+  String yuseaLocalDownloadFailed(String error);
+
+  /// No description provided for @yuseaLocalEmptySearch.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到带 GGUF 文件的模型'**
+  String get yuseaLocalEmptySearch;
+
+  /// No description provided for @yuseaLocalFiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型文件'**
+  String get yuseaLocalFiles;
+
+  /// No description provided for @yuseaLocalGpuLayers.
+  ///
+  /// In zh, this message translates to:
+  /// **'GPU 层数'**
+  String get yuseaLocalGpuLayers;
+
+  /// No description provided for @yuseaLocalInferenceFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'推理失败：{error}'**
+  String yuseaLocalInferenceFailed(String error);
+
+  /// No description provided for @yuseaLocalInstalled.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下载'**
+  String get yuseaLocalInstalled;
+
+  /// No description provided for @yuseaLocalLoad.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载'**
+  String get yuseaLocalLoad;
+
+  /// No description provided for @yuseaLocalLoaded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加载'**
+  String get yuseaLocalLoaded;
+
+  /// No description provided for @yuseaLocalMaxTokens.
+  ///
+  /// In zh, this message translates to:
+  /// **'最大输出'**
+  String get yuseaLocalMaxTokens;
+
+  /// No description provided for @yuseaLocalModelScope.
+  ///
+  /// In zh, this message translates to:
+  /// **'魔搭 ModelScope'**
+  String get yuseaLocalModelScope;
+
+  /// No description provided for @yuseaLocalModels.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地模型'**
+  String get yuseaLocalModels;
+
+  /// No description provided for @yuseaLocalModelsSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从魔搭下载 GGUF 模型，在手机上运行'**
+  String get yuseaLocalModelsSubtitle;
+
+  /// No description provided for @yuseaLocalNoInstalled.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有下载模型'**
+  String get yuseaLocalNoInstalled;
+
+  /// No description provided for @yuseaLocalPause.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂停'**
+  String get yuseaLocalPause;
+
+  /// No description provided for @yuseaLocalProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下载 {percent}%'**
+  String yuseaLocalProgress(int percent);
+
+  /// No description provided for @yuseaLocalPromptHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入一句话测试本地模型'**
+  String get yuseaLocalPromptHint;
+
+  /// No description provided for @yuseaLocalRecommended.
+  ///
+  /// In zh, this message translates to:
+  /// **'推荐模型'**
+  String get yuseaLocalRecommended;
+
+  /// No description provided for @yuseaLocalRegister.
+  ///
+  /// In zh, this message translates to:
+  /// **'注册为提供商'**
+  String get yuseaLocalRegister;
+
+  /// No description provided for @yuseaLocalRegistered.
+  ///
+  /// In zh, this message translates to:
+  /// **'已注册到模型提供商'**
+  String get yuseaLocalRegistered;
+
+  /// No description provided for @yuseaLocalResume.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续'**
+  String get yuseaLocalResume;
+
+  /// No description provided for @yuseaLocalSearch.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索'**
+  String get yuseaLocalSearch;
+
+  /// No description provided for @yuseaLocalSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索模型，例如 Qwen3 4B GGUF'**
+  String get yuseaLocalSearchHint;
+
+  /// No description provided for @yuseaLocalServerRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地服务运行中 · 127.0.0.1:{port}'**
+  String yuseaLocalServerRunning(int port);
+
+  /// No description provided for @yuseaLocalServerStopped.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地服务未运行'**
+  String get yuseaLocalServerStopped;
+
+  /// No description provided for @yuseaLocalTemperature.
+  ///
+  /// In zh, this message translates to:
+  /// **'温度'**
+  String get yuseaLocalTemperature;
+
+  /// No description provided for @yuseaLocalTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试对话'**
+  String get yuseaLocalTest;
+
+  /// No description provided for @yuseaLocalUnload.
+  ///
+  /// In zh, this message translates to:
+  /// **'卸载'**
+  String get yuseaLocalUnload;
+
+  /// No description provided for @yuseaProviderCatalog.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型提供商目录'**
+  String get yuseaProviderCatalog;
+
+  /// No description provided for @yuseaProviderCatalogSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索预设，或添加自己的兼容接口'**
+  String get yuseaProviderCatalogSubtitle;
+
+  /// No description provided for @yuseaProviderCustom.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义提供商'**
+  String get yuseaProviderCustom;
+
+  /// No description provided for @yuseaProviderDirectTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连测试'**
+  String get yuseaProviderDirectTest;
+
+  /// No description provided for @yuseaProviderDirectTestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'不经过本地引擎，直接向该提供商发送一条短消息'**
+  String get yuseaProviderDirectTestHint;
+
+  /// No description provided for @yuseaProviderGemini.
+  ///
+  /// In zh, this message translates to:
+  /// **'Gemini'**
+  String get yuseaProviderGemini;
+
+  /// No description provided for @yuseaProviderLocal.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地'**
+  String get yuseaProviderLocal;
+
+  /// No description provided for @yuseaProviderModelsLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'默认模型'**
+  String get yuseaProviderModelsLabel;
+
+  /// No description provided for @yuseaProviderNeedsKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要 Key'**
+  String get yuseaProviderNeedsKey;
+
+  /// No description provided for @yuseaProviderNoKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'无需 Key'**
+  String get yuseaProviderNoKey;
+
+  /// No description provided for @yuseaProviderNoResults.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有匹配的提供商'**
+  String get yuseaProviderNoResults;
+
+  /// No description provided for @yuseaProviderPresetCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个预设'**
+  String yuseaProviderPresetCount(int count);
+
+  /// No description provided for @yuseaProviderSearch.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索提供商、模型或域名'**
+  String get yuseaProviderSearch;
+
+  /// No description provided for @yuseaProviderTestPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'用一句话介绍你自己。'**
+  String get yuseaProviderTestPrompt;
+
+  /// No description provided for @yuseaProviderTestResult.
+  ///
+  /// In zh, this message translates to:
+  /// **'回复：{text}'**
+  String yuseaProviderTestResult(String text);
+
+  /// No description provided for @yuseaProviderTestRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在请求…'**
+  String get yuseaProviderTestRunning;
+
+  /// No description provided for @yuseaWechat.
+  ///
+  /// In zh, this message translates to:
+  /// **'微信 ClawBot'**
+  String get yuseaWechat;
+
+  /// No description provided for @yuseaWechatAutoReply.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动回复'**
+  String get yuseaWechatAutoReply;
+
+  /// No description provided for @yuseaWechatAutoReplyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'收到本人消息后，用当前可用模型生成回复'**
+  String get yuseaWechatAutoReplyHint;
+
+  /// No description provided for @yuseaWechatBotId.
+  ///
+  /// In zh, this message translates to:
+  /// **'Bot ID'**
+  String get yuseaWechatBotId;
+
+  /// No description provided for @yuseaWechatConfirmPin.
+  ///
+  /// In zh, this message translates to:
+  /// **'提交验证码'**
+  String get yuseaWechatConfirmPin;
+
+  /// No description provided for @yuseaWechatConnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接'**
+  String get yuseaWechatConnected;
+
+  /// No description provided for @yuseaWechatDisconnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'未连接'**
+  String get yuseaWechatDisconnected;
+
+  /// No description provided for @yuseaWechatForeground.
+  ///
+  /// In zh, this message translates to:
+  /// **'后台接收'**
+  String get yuseaWechatForeground;
+
+  /// No description provided for @yuseaWechatForegroundHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启后用前台服务保持长轮询；关闭后只在应用打开时接收'**
+  String get yuseaWechatForegroundHint;
+
+  /// No description provided for @yuseaWechatLogin.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码登录'**
+  String get yuseaWechatLogin;
+
+  /// No description provided for @yuseaWechatLoginFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录失败：{error}'**
+  String yuseaWechatLoginFailed(String error);
+
+  /// No description provided for @yuseaWechatLogout.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出连接'**
+  String get yuseaWechatLogout;
+
+  /// No description provided for @yuseaWechatNoMessages.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有消息'**
+  String get yuseaWechatNoMessages;
+
+  /// No description provided for @yuseaWechatPin.
+  ///
+  /// In zh, this message translates to:
+  /// **'数字验证码'**
+  String get yuseaWechatPin;
+
+  /// No description provided for @yuseaWechatPinHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'微信里出现了数字验证码时，在这里输入同一串数字'**
+  String get yuseaWechatPinHint;
+
+  /// No description provided for @yuseaWechatRecent.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近消息'**
+  String get yuseaWechatRecent;
+
+  /// No description provided for @yuseaWechatRefreshQr.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新二维码'**
+  String get yuseaWechatRefreshQr;
+
+  /// No description provided for @yuseaWechatRisk.
+  ///
+  /// In zh, this message translates to:
+  /// **'微信 ClawBot 是腾讯提供的官方通道，服务范围和频率可能调整。它只适合本人与自己的 AI 助手私聊，不用于群聊或批量推送。'**
+  String get yuseaWechatRisk;
+
+  /// No description provided for @yuseaWechatSaveQr.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存二维码'**
+  String get yuseaWechatSaveQr;
+
+  /// No description provided for @yuseaWechatScanHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'先保存二维码，再打开微信「扫一扫 → 相册」识别并确认绑定'**
+  String get yuseaWechatScanHint;
+
+  /// No description provided for @yuseaWechatScanned.
+  ///
+  /// In zh, this message translates to:
+  /// **'已扫码，请在微信里确认'**
+  String get yuseaWechatScanned;
+
+  /// No description provided for @yuseaWechatSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送'**
+  String get yuseaWechatSend;
+
+  /// No description provided for @yuseaWechatSendFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送失败：{error}'**
+  String yuseaWechatSendFailed(String error);
+
+  /// No description provided for @yuseaWechatSessionPaused.
+  ///
+  /// In zh, this message translates to:
+  /// **'微信会话暂时不可用，请稍后再试'**
+  String get yuseaWechatSessionPaused;
+
+  /// No description provided for @yuseaWechatShareQr.
+  ///
+  /// In zh, this message translates to:
+  /// **'分享二维码'**
+  String get yuseaWechatShareQr;
+
+  /// No description provided for @yuseaWechatSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码连接自己的微信 ClawBot'**
+  String get yuseaWechatSubtitle;
+
+  /// No description provided for @yuseaWechatTest.
+  ///
+  /// In zh, this message translates to:
+  /// **'测试发送'**
+  String get yuseaWechatTest;
+
+  /// No description provided for @yuseaWechatTestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'给自己的 ClawBot 会话发一条消息'**
+  String get yuseaWechatTestHint;
+
+  /// No description provided for @yuseaWechatUserId.
+  ///
+  /// In zh, this message translates to:
+  /// **'微信用户 ID'**
+  String get yuseaWechatUserId;
+
+  /// No description provided for @yuseaWechatWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待扫码'**
+  String get yuseaWechatWaiting;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

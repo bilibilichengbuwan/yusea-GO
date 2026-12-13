@@ -1,9 +1,9 @@
-package io.github.ccch1mneyyy.dsh_app.phone.background
+package io.github.bilibilichengbuwan.yusea_go.phone.background
 
 import android.os.Bundle
 import android.test.AndroidTestCase
-import io.github.ccch1mneyyy.dsh_app.phone.PhoneAction
-import io.github.ccch1mneyyy.dsh_app.phone.PhoneAppIdentity
+import io.github.bilibilichengbuwan.yusea_go.phone.PhoneAction
+import io.github.bilibilichengbuwan.yusea_go.phone.PhoneAppIdentity
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
@@ -129,7 +129,7 @@ class BackgroundPostActionInvalidationTest : AndroidTestCase() {
             check(answer.await(5, TimeUnit.SECONDS))
             true
         }, withText = true)
-        val result = AtomicReference<io.github.ccch1mneyyy.dsh_app.phone.ScreenSnapshot?>()
+        val result = AtomicReference<io.github.bilibilichengbuwan.yusea_go.phone.ScreenSnapshot?>()
         val failure = AtomicReference<Throwable?>()
         val reader = Thread {
             try { result.set(f.driver.observe(false, false)) }

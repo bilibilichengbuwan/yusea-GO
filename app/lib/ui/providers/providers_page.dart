@@ -27,8 +27,8 @@ import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'new_chat_defaults_card.dart';
+import 'provider_catalog_page.dart';
 import 'provider_detail_page.dart';
-import 'provider_form_page.dart';
 import 'provider_widgets.dart';
 import 'subscription_page.dart';
 import 'subscription_sheet.dart';
@@ -112,7 +112,7 @@ class ProvidersPage extends ConsumerWidget {
             onAdd: () {
               if (!ref.read(providerListViewProvider).readOnly &&
                   identical(ref.read(customProvidersProvider).value, snapshot)) {
-                _push(context, const ProviderFormPage());
+                _push(context, const ProviderCatalogPage());
               }
             },
           ),
@@ -206,7 +206,10 @@ class _OfficialAccounts extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 24),
       child: ListPageCard(
         title: l10n.engineProvidersOfficial,
-        children: [row, if (openAi case final status?) _SubscriptionRow(status: status, ready: openAiReady)],
+        children: [
+          row,
+          if (openAi case final status?) _SubscriptionRow(status: status, ready: openAiReady),
+        ],
       ),
     );
   }
@@ -254,12 +257,20 @@ class _SubscriptionRow extends ConsumerWidget {
         subtitle: signOutPending
             ? l10n.engineSubscriptionSignOutFailed(l10n.commonRetry)
             : subtitle ??
-                  (account == null || account.isEmpty ? l10n.commonSignedIn : l10n.engineProvidersSignedInAccount(account)),
-        trailing: ProviderDot(signOutPending ? StatusTone.warn : ready ? StatusTone.ok : StatusTone.idle),
-        chevron: true,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => SubscriptionPage(subscription: subscription)),
+                  (account == null || account.isEmpty
+                      ? l10n.commonSignedIn
+                      : l10n.engineProvidersSignedInAccount(account)),
+        trailing: ProviderDot(
+          signOutPending
+              ? StatusTone.warn
+              : ready
+              ? StatusTone.ok
+              : StatusTone.idle,
         ),
+        chevron: true,
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => SubscriptionPage(subscription: subscription))),
       );
     }
     Future<void> signIn() async {

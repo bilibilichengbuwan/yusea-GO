@@ -41,6 +41,9 @@ yusea-GO 基于 ccch1mneyyy/dsh-Go v1.9.0 二次开发，整体分层沿用上�
 - **手机操控**：引擎发出工具调用 → Android 侧经 `SafetyGate` 审批门 → 无障碍/虚拟屏/shell 执行；失败不自动跨路线重放。
 - **本地引擎生命周期**：唯一事实源在原生层（Android `RuntimeController.kt`），Dart 侧只镜像事件；分层升级事务替换引擎层并保留用户数据。
 - **自更新**：只查本仓库 GitHub Releases（`app/lib/update/update_config.dart` 的 `updateRepo`），下载后校验 SHA-256 与签名再安装。
+- **提供商直连**：预设目录只负责填充表单；保存仍走引擎注册（`ProviderActions.save`）与安全存储。表单内的直连测试与微信自动回复走 `ProviderDirectClient`，按协议分发到 `/chat/completions`、`/responses`、Anthropic `/messages` 或 Gemini `streamGenerateContent`，不经过引擎。
+- **本地模型闭环**：ModelScope 搜索与文件列表 → `.part` 断点下载（Range 续传、SHA-256/GGUF 魔数校验）→ `fllama_cpp` 加载推理 → loopback `127.0.0.1` OpenAI 兼容服务 → 注册为本地提供商供引擎与直连层共用。推理内存与速度必须真机验证。
+- **微信 ClawBot**：iLink 协议（`ilinkai.weixin.qq.com`）扫码绑定 → `getupdates` 长轮询（游标与 context_token 持久化、消息 ID 去重）→ 本地模型/DeepSeek/自定义提供商生成回复 → `sendmessage` 回送。仅支持用户本人 1:1 私聊，不做群聊与批量推送；Bot 凭证只存安全存储，永不写日志。Android 后台保活靠前台服务，仍受系统电池策略影响，必须真机验证。
 
 ## 按功能找文件
 
@@ -48,7 +51,10 @@ yusea-GO 基于 ccch1mneyyy/dsh-Go v1.9.0 二次开发，整体分层沿用上�
 |---|---|
 | 外壳、模式、深链 | `app/lib/ui/shell/`、`app/lib/ui/modes/`、`app/lib/links/page_links.dart` |
 | 对话与流式渲染 | `app/lib/ui/chat/`、`app/lib/state/chat_state.dart`、`packages/dsh_client/` |
-| 模型与提供商 | `app/lib/ui/providers/`、`app/lib/state/providers_state.dart`、`packages/dsh_client/lib/src/providers_api.dart` |
+| 模型与提供商 | `app/lib/ui/providers/`（含预设目录 `provider_catalog_page.dart`）、`app/lib/state/provider_catalog.dart`（63 个预设）、`app/lib/state/provider_direct_client.dart`（OpenAI/Responses/Anthropic/Gemini 直连与流式）、`app/lib/state/providers_state.dart`、`packages/dsh_client/lib/src/providers_api.dart` |
+| 本地模型 | `app/lib/local_models/`（ModelScope 搜索/断点下载/校验、`fllama_cpp` 推理、loopback OpenAI 兼容服务）、`app/lib/ui/local_models/`；加载后经 `ProviderActions.save` 注册为本地提供商 |
+| 微信连接 | `app/lib/wechat/`（iLink 扫码绑定、长轮询、发消息、自动回复）、`app/lib/ui/wechat/`；Android 前台服务 `app/android/.../wechat/WechatBackgroundService.kt`，通道 `io.github.bilibilichengbuwan.yusea_go/wechat_background` |
+| 液态玻璃与品牌 | `app/lib/ui/theme/yusea_design.dart`（玻璃卡片/按钮/顶栏/底栏、错峰入场、数字滚动、紫色折线、`YuseaMark` 品牌图形）；开关在 `settings_state.dart` 的 `liquidGlassEnabled`，经 `app.dart` 汇入既有玻璃材质管线 |
 | 本地引擎 | `app/lib/runtime/`、`app/android/.../runtime/`、`runtime/build-runtime.sh` |
 | 远程主机 | `app/lib/ui/remote/`、`app/lib/state/hosts_state.dart`、`packages/dsh_remote/` |
 | 手机操控 | `app/lib/ui/phone/`、`app/android/.../phone/` |

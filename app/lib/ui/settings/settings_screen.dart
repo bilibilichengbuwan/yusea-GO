@@ -46,7 +46,9 @@ import '../phone/system_actions_page.dart';
 import '../plugins/plugins_screen.dart';
 import '../plugins/seats/plugin_settings_tiles.dart';
 import '../plugins/seats/seat_probe.dart';
+import '../local_models/local_models_page.dart';
 import '../providers/providers_page.dart';
+import '../wechat/wechat_page.dart';
 import '../remote/host_status.dart';
 import '../remote/remote_screen.dart';
 import '../shell/brand_mark.dart';
@@ -158,6 +160,20 @@ class SettingsScreen extends ConsumerWidget {
               tint: SettingsHues.ai,
               spot: SettingsIndex.entry(SettingsPageId.models),
               onTap: () => _push(context, const ProvidersPage()),
+            ),
+            SettingsTile(
+              icon: AppIcons.model,
+              tint: SettingsHues.ai,
+              title: l10n.yuseaLocalModels,
+              subtitle: l10n.yuseaLocalModelsSubtitle,
+              onTap: () => _push(context, const LocalModelsPage()),
+            ),
+            SettingsTile(
+              icon: AppIcons.wechat,
+              tint: SettingsHues.ai,
+              title: l10n.yuseaWechat,
+              subtitle: l10n.yuseaWechatSubtitle,
+              onTap: () => _push(context, const WechatPage()),
             ),
             SettingsTile(
               icon: AppIcons.permissions,

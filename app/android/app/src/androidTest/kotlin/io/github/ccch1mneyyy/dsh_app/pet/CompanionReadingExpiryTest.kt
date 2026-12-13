@@ -1,4 +1,4 @@
-package io.github.ccch1mneyyy.dsh_app.pet
+package io.github.bilibilichengbuwan.yusea_go.pet
 
 import android.os.Handler
 import android.os.Looper

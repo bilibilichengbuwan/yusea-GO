@@ -33557,4 +33557,257 @@ class L10nZh extends L10n {
 
   @override
   String get workspaceRecoveryFailed => '操作未完成，请查看引擎状态和日志；当前模式以本页为准。';
+
+  @override
+  String get yuseaLiquidGlass => '液态玻璃';
+
+  @override
+  String get yuseaLiquidGlassSubtitle => '关闭后使用更扁平、更省电的界面材质';
+
+  @override
+  String get yuseaLocalCancel => '取消下载';
+
+  @override
+  String get yuseaLocalContext => '上下文长度';
+
+  @override
+  String get yuseaLocalDelete => '删除模型';
+
+  @override
+  String get yuseaLocalDownload => '下载';
+
+  @override
+  String yuseaLocalDownloadFailed(String error) {
+    return '下载失败：$error';
+  }
+
+  @override
+  String get yuseaLocalEmptySearch => '没有找到带 GGUF 文件的模型';
+
+  @override
+  String get yuseaLocalFiles => '模型文件';
+
+  @override
+  String get yuseaLocalGpuLayers => 'GPU 层数';
+
+  @override
+  String yuseaLocalInferenceFailed(String error) {
+    return '推理失败：$error';
+  }
+
+  @override
+  String get yuseaLocalInstalled => '已下载';
+
+  @override
+  String get yuseaLocalLoad => '加载';
+
+  @override
+  String get yuseaLocalLoaded => '已加载';
+
+  @override
+  String get yuseaLocalMaxTokens => '最大输出';
+
+  @override
+  String get yuseaLocalModelScope => '魔搭 ModelScope';
+
+  @override
+  String get yuseaLocalModels => '本地模型';
+
+  @override
+  String get yuseaLocalModelsSubtitle => '从魔搭下载 GGUF 模型，在手机上运行';
+
+  @override
+  String get yuseaLocalNoInstalled => '还没有下载模型';
+
+  @override
+  String get yuseaLocalPause => '暂停';
+
+  @override
+  String yuseaLocalProgress(int percent) {
+    return '已下载 $percent%';
+  }
+
+  @override
+  String get yuseaLocalPromptHint => '输入一句话测试本地模型';
+
+  @override
+  String get yuseaLocalRecommended => '推荐模型';
+
+  @override
+  String get yuseaLocalRegister => '注册为提供商';
+
+  @override
+  String get yuseaLocalRegistered => '已注册到模型提供商';
+
+  @override
+  String get yuseaLocalResume => '继续';
+
+  @override
+  String get yuseaLocalSearch => '搜索';
+
+  @override
+  String get yuseaLocalSearchHint => '搜索模型，例如 Qwen3 4B GGUF';
+
+  @override
+  String yuseaLocalServerRunning(int port) {
+    return '本地服务运行中 · 127.0.0.1:$port';
+  }
+
+  @override
+  String get yuseaLocalServerStopped => '本地服务未运行';
+
+  @override
+  String get yuseaLocalTemperature => '温度';
+
+  @override
+  String get yuseaLocalTest => '测试对话';
+
+  @override
+  String get yuseaLocalUnload => '卸载';
+
+  @override
+  String get yuseaProviderCatalog => '模型提供商目录';
+
+  @override
+  String get yuseaProviderCatalogSubtitle => '搜索预设，或添加自己的兼容接口';
+
+  @override
+  String get yuseaProviderCustom => '自定义提供商';
+
+  @override
+  String get yuseaProviderDirectTest => '直连测试';
+
+  @override
+  String get yuseaProviderDirectTestHint => '不经过本地引擎，直接向该提供商发送一条短消息';
+
+  @override
+  String get yuseaProviderGemini => 'Gemini';
+
+  @override
+  String get yuseaProviderLocal => '本地';
+
+  @override
+  String get yuseaProviderModelsLabel => '默认模型';
+
+  @override
+  String get yuseaProviderNeedsKey => '需要 Key';
+
+  @override
+  String get yuseaProviderNoKey => '无需 Key';
+
+  @override
+  String get yuseaProviderNoResults => '没有匹配的提供商';
+
+  @override
+  String yuseaProviderPresetCount(int count) {
+    return '$count 个预设';
+  }
+
+  @override
+  String get yuseaProviderSearch => '搜索提供商、模型或域名';
+
+  @override
+  String get yuseaProviderTestPrompt => '用一句话介绍你自己。';
+
+  @override
+  String yuseaProviderTestResult(String text) {
+    return '回复：$text';
+  }
+
+  @override
+  String get yuseaProviderTestRunning => '正在请求…';
+
+  @override
+  String get yuseaWechat => '微信 ClawBot';
+
+  @override
+  String get yuseaWechatAutoReply => '自动回复';
+
+  @override
+  String get yuseaWechatAutoReplyHint => '收到本人消息后，用当前可用模型生成回复';
+
+  @override
+  String get yuseaWechatBotId => 'Bot ID';
+
+  @override
+  String get yuseaWechatConfirmPin => '提交验证码';
+
+  @override
+  String get yuseaWechatConnected => '已连接';
+
+  @override
+  String get yuseaWechatDisconnected => '未连接';
+
+  @override
+  String get yuseaWechatForeground => '后台接收';
+
+  @override
+  String get yuseaWechatForegroundHint => '开启后用前台服务保持长轮询；关闭后只在应用打开时接收';
+
+  @override
+  String get yuseaWechatLogin => '扫码登录';
+
+  @override
+  String yuseaWechatLoginFailed(String error) {
+    return '登录失败：$error';
+  }
+
+  @override
+  String get yuseaWechatLogout => '退出连接';
+
+  @override
+  String get yuseaWechatNoMessages => '还没有消息';
+
+  @override
+  String get yuseaWechatPin => '数字验证码';
+
+  @override
+  String get yuseaWechatPinHint => '微信里出现了数字验证码时，在这里输入同一串数字';
+
+  @override
+  String get yuseaWechatRecent => '最近消息';
+
+  @override
+  String get yuseaWechatRefreshQr => '刷新二维码';
+
+  @override
+  String get yuseaWechatRisk => '微信 ClawBot 是腾讯提供的官方通道，服务范围和频率可能调整。它只适合本人与自己的 AI 助手私聊，不用于群聊或批量推送。';
+
+  @override
+  String get yuseaWechatSaveQr => '保存二维码';
+
+  @override
+  String get yuseaWechatScanHint => '先保存二维码，再打开微信「扫一扫 → 相册」识别并确认绑定';
+
+  @override
+  String get yuseaWechatScanned => '已扫码，请在微信里确认';
+
+  @override
+  String get yuseaWechatSend => '发送';
+
+  @override
+  String yuseaWechatSendFailed(String error) {
+    return '发送失败：$error';
+  }
+
+  @override
+  String get yuseaWechatSessionPaused => '微信会话暂时不可用，请稍后再试';
+
+  @override
+  String get yuseaWechatShareQr => '分享二维码';
+
+  @override
+  String get yuseaWechatSubtitle => '扫码连接自己的微信 ClawBot';
+
+  @override
+  String get yuseaWechatTest => '测试发送';
+
+  @override
+  String get yuseaWechatTestHint => '给自己的 ClawBot 会话发一条消息';
+
+  @override
+  String get yuseaWechatUserId => '微信用户 ID';
+
+  @override
+  String get yuseaWechatWaiting => '等待扫码';
 }

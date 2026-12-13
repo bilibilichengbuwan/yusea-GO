@@ -96,6 +96,19 @@ class AppearancePage extends ConsumerWidget {
           children: [SpotAnchor(spot: Spots.darkMode, child: const ThemeModePicker())],
         ),
         SettingsSection(
+          title: l10n.yuseaLiquidGlass,
+          children: [
+            SettingsSwitchTile(
+              icon: AppIcons.theme,
+              tinted: false,
+              title: l10n.yuseaLiquidGlass,
+              subtitle: l10n.yuseaLiquidGlassSubtitle,
+              value: ref.watch(settingsProvider.select((s) => s.liquidGlassEnabled)),
+              onChanged: (value) => unawaited(ref.read(settingsProvider.notifier).setLiquidGlassEnabled(value)),
+            ),
+          ],
+        ),
+        SettingsSection(
           title: l10n.pluginsColors,
           children: [
             SpotAnchor(spot: Spots.accent, child: const PalettePicker()),

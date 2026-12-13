@@ -22,3 +22,4 @@ export 'surfaces.dart';
 export 'theme_reveal.dart';
 export 'theme_style.dart';
 export 'typography.dart';
+export 'yusea_design.dart';

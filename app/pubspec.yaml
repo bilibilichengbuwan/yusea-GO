@@ -20,7 +20,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # dsh-go: only the version name is kept here. `+1` is a placeholder: the
 # versionCode is the build minute, stamped by tooling/build-apk.sh (see
 # docs/release.md「构建号」). Don't bump it by hand.
-version: 1.9.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.4
@@ -99,6 +99,8 @@ dependencies:
   # Full image decoding in the pet importer's background isolate. MIT.
   image: 4.12.0
   mobile_scanner: ^7.5.0
+  fllama_cpp: ^1.5.1
+  qr_flutter: ^4.1.0
 
 dev_dependencies:
   flutter_test:

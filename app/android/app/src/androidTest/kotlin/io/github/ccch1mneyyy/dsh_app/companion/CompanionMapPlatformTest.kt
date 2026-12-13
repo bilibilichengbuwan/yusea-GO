@@ -1,4 +1,4 @@
-package io.github.ccch1mneyyy.dsh_app.companion
+package io.github.bilibilichengbuwan.yusea_go.companion
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -7,7 +7,7 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.test.InstrumentationTestCase
-import io.github.ccch1mneyyy.dsh_app.MainActivity
+import io.github.bilibilichengbuwan.yusea_go.MainActivity
 import java.net.URLDecoder
 
 /** Real Android Intent/PM metadata, controlled Activity.startActivity boundary. No map app is launched. */

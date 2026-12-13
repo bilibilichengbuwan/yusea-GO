@@ -1,4 +1,4 @@
-package io.github.ccch1mneyyy.dsh_app.companion
+package io.github.bilibilichengbuwan.yusea_go.companion
 
 import android.content.Context
 import android.content.ContextWrapper

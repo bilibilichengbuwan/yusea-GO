@@ -82,15 +82,15 @@ jobs:
           path: runtime/.cache
           key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
 
-      - name: Build baseline APK
+      - name: Build APK (tag = formal package, branch = side test package)
         env:
           ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/28.2.13676358
         run: |
-          version_name="0.1.0"
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
-            version_name="${GITHUB_REF_NAME#v}"
+            tooling/build-apk.sh --no-companion --no-star --build-name "${GITHUB_REF_NAME#v}"
+          else
+            tooling/build-apk.sh --side --no-companion --no-star --build-name "0.1.0"
           fi
-          tooling/build-apk.sh --side --no-companion --no-star --build-name "$version_name"
 
       - name: Collect APK and checksums
         run: |
