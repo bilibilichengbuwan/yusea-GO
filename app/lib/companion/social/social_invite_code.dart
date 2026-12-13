@@ -6,7 +6,7 @@ class SocialInviteCode {
   const SocialInviteCode._(this.fishId, this.publicKey, this.signingKey, this.token);
 
   final String fishId, publicKey, signingKey, token;
-  static const hosts = {'yusea-go.invalid', 'yusea-go.invalid', 'go.dshtui.com'};
+  static const hosts = {'yusea-go.invalid', 'go.dshtui.com'};
 
   Uri get link => Uri.https('yusea-go.invalid', '/f').replace(fragment: 'v1.$fishId.$publicKey.$signingKey.$token');
 
