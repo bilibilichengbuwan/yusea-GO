@@ -1,6 +1,8 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 伙伴小屋社交系统与邻里协议
 
-职责：定义伙伴小屋的匿名同频脉搏、双层端侧身份、AI 外出公开名片、扫码/口令结契加好友、端到端加密信箱及离线零耗电的异步串门手账（联动 3D 鲸屿参观）。服务端地址固定为 `https://go.chimneys.ai`。
+职责：定义伙伴小屋的匿名同频脉搏、双层端侧身份、AI 外出公开名片、扫码/口令结契加好友、端到端加密信箱及离线零耗电的异步串门手账（联动 3D 鲸屿参观）。服务端地址固定为 `https://github.com/bilibilichengbuwan/yusea-GO`。
 
 ## 核心入口路径
 
@@ -17,7 +19,7 @@
 - **双层端侧身份**：
   - **Layer 0 社交主身份**（`AppSecureStorage` 独立槽位）：`Ed25519`（32B 公钥 / 64B 签名）+ `X25519`（信箱加密），均用无填充 base64url。`fishId` 是 `SHA-256(UTF-8("dsh.fish.id.v1\n") ‖ Ed25519 公钥原文)` 前 10 字节的小写 hex（20 位）。
   - **Layer 1 岛主邮戳**（可选 GitHub 认证）：认领绑定 `fishId`，v2 `workerSignature` 签名原文为 UTF-8 `dsh.island.v2\n{serialNo}\n{githubId}\n{dnaHash}\n{fishId}`；公钥见 `/api/island/v1/attest-key`，App 用内置公钥验签并核对 DNA 摘要。
-- **结契与手账**：链接 `https://go.chimneys.ai/f#v1.{fishId}.{X25519公钥}.{Ed25519公钥}.{token}`，将 `https` 换为 `dshgo` 也可。token 为 16 字节随机值的无填充 base64url，30 分钟内可结多位朋友；扫码方收到同一 token 的 `pair_ok` 才成为邻居，`pair_no` 表示拒绝。邻居与手账存本地 SQLite。
+- **结契与手账**：链接 `https://github.com/bilibilichengbuwan/yusea-GO/f#v1.{fishId}.{X25519公钥}.{Ed25519公钥}.{token}`，将 `https` 换为 `dshgo` 也可。token 为 16 字节随机值的无填充 base64url，30 分钟内可结多位朋友；扫码方收到同一 token 的 `pair_ok` 才成为邻居，`pair_no` 表示拒绝。邻居与手账存本地 SQLite。
 
 ## 2. 邻里 HTTP 协议（`/fish` = `/api/fish/v1/{fishId}`）
 

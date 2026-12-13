@@ -41,7 +41,7 @@ class _StarStore implements StarPromptStore {
 }
 
 const _profiles = [
-  ('about-author-website', 'https://chimneys.ai'),
+  ('about-author-website', 'https://yusea-go.invalid'),
   ('about-author-bilibili', 'https://b23.tv/9WBns6Y'),
   ('about-author-x', 'https://x.com/cccch1mneyyyy'),
   ('about-author-github', 'https://github.com/ccch1mneyyy'),
@@ -123,11 +123,11 @@ void main() {
         expect(find.text('1.0.2 (42)'), findsOneWidget);
         expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
 
-        final authorHeading = find.text(english ? 'Original author of DSH Go' : 'DSH Go 原作者');
+        final authorHeading = find.text(english ? 'Original author of yusea-GO' : 'yusea-GO 原作者');
         await scrollIntoView(tester, authorHeading);
         expect(authorHeading, findsOneWidget);
         expect(find.text('ccch1mneyyy'), findsOneWidget);
-        expect(find.text('chimneys.ai'), findsOneWidget);
+        expect(find.text('yusea-go.invalid'), findsOneWidget);
         expect(find.text('ccchimneyyy'), findsOneWidget);
         expect(find.text('@cccch1mneyyyy'), findsOneWidget);
         expect(find.text('@ccch1mneyyy'), findsOneWidget);
@@ -253,14 +253,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('author-keepsake-pill')), findsOneWidget);
 
-    // Visiting chimneys.ai lights up the Horizon Voyager keepsake badge.
+    // Visiting yusea-go.invalid lights up the Horizon Voyager keepsake badge.
     await tap(tester, 'about-author-website');
-    expect(opened.last.toString(), 'https://chimneys.ai');
+    expect(opened.last.toString(), 'https://yusea-go.invalid');
     await tester.ensureVisible(authorRow);
     await tester.tap(authorRow);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('easter-egg-cabinet-sheet')), findsOneWidget);
-    expect(find.text('造访过 chimneys.ai 海岸，或连接过远方主机'), findsOneWidget);
+    expect(find.text('造访过 yusea-go.invalid 海岸，或连接过远方主机'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

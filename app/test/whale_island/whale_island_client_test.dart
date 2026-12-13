@@ -45,11 +45,11 @@ void main() {
       );
     });
 
-    final client = WhaleIslandClient(baseUrl: Uri.parse('https://go.chimneys.ai/ignored/path'), client: mock);
+    final client = WhaleIslandClient(baseUrl: Uri.parse('https://yusea-go.invalid/ignored/path'), client: mock);
     final result = await client.claim('gho_sample_token', fishId: _fishId);
 
     expect(captured!.method, 'POST');
-    expect(captured!.url, Uri.parse('https://go.chimneys.ai/api/island/claim'));
+    expect(captured!.url, Uri.parse('https://yusea-go.invalid/api/island/claim'));
     expect(captured!.headers['Authorization'], 'Bearer gho_sample_token');
     expect(captured!.headers['Accept'], 'application/json');
     expect(captured!.headers['Content-Type'], 'application/json');
@@ -185,10 +185,10 @@ void main() {
       return http.Response(jsonEncode({'schemaVersion': 1, 'totalClaimed': 42}), 200);
     });
 
-    final client = WhaleIslandClient(baseUrl: Uri.parse('https://go.chimneys.ai/ignored/subpath'), client: mock);
+    final client = WhaleIslandClient(baseUrl: Uri.parse('https://yusea-go.invalid/ignored/subpath'), client: mock);
     expect(await client.fetchTotalClaimed(), 42);
     expect(captured!.method, 'GET');
-    expect(captured!.url, Uri.parse('https://go.chimneys.ai/api/island/stats'));
+    expect(captured!.url, Uri.parse('https://yusea-go.invalid/api/island/stats'));
     expect(captured!.headers['Accept'], 'application/json');
 
     final zeroClient = WhaleIslandClient(

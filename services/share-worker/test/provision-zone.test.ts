@@ -19,10 +19,10 @@ deny() { printf '%s\\n' 'unexpected curl invocation' >>"$FAKE_CURL_UNKNOWN"; exi
 path=\${4#"$CF_API"}
 printf 'GET %s\\n' "$path" >>"$FAKE_CURL_LOG"
 case "$path" in
-  "/zones?name=chimneys.ai") file=unfiltered.json ;;
-  "/zones?name=chimneys.ai&account.id=$CF_ACCOUNT_ID") file=filtered.json ;;
+  "/zones?name=yusea-go.invalid") file=unfiltered.json ;;
+  "/zones?name=yusea-go.invalid&account.id=$CF_ACCOUNT_ID") file=filtered.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/scripts"|"/accounts/$CF_ACCOUNT_ID/workers/domains?zone_id=$TEST_ZONE"|"/zones/$TEST_ZONE/workers/routes") file=empty.json ;;
-  "/zones/$TEST_ZONE/dns_records?name=go.chimneys.ai"|"/zones/$TEST_ZONE/dns_records?name=s.chimneys.ai"|"/zones/$TEST_ZONE/dns_records?name=*.chimneys.ai") file=empty.json ;;
+  "/zones/$TEST_ZONE/dns_records?name=yusea-go.invalid"|"/zones/$TEST_ZONE/dns_records?name=s.yusea-go.invalid"|"/zones/$TEST_ZONE/dns_records?name=*.yusea-go.invalid") file=empty.json ;;
   "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
   "/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100"|"/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100&page=1") file=kv.json ;;
   *) deny ;;
@@ -57,8 +57,8 @@ it.each(['multiple accounts', 'wrong account response', 'single account'])(
       for (const name of ['curl.log', 'unknown.log', 'forbidden.log']) writeFileSync(join(dir, name), '');
       const response = (name: string, result: unknown) =>
         writeFileSync(join(responses, name + '.json'), JSON.stringify({ success: true, result }));
-      const expected = { id: zone, name: 'chimneys.ai', account: { id: account } };
-      const wrong = { id: other, name: 'chimneys.ai', account: { id: other } };
+      const expected = { id: zone, name: 'yusea-go.invalid', account: { id: account } };
+      const wrong = { id: other, name: 'yusea-go.invalid', account: { id: other } };
       response('unfiltered', scenario === 'multiple accounts' ? [wrong, expected]
         : scenario === 'wrong account response' ? [wrong] : [expected]);
       response('filtered', scenario === 'wrong account response' ? [wrong] : [expected]);
@@ -68,7 +68,7 @@ it.each(['multiple accounts', 'wrong account response', 'single account'])(
       const result = await new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>(done => {
         execFile(paths[0], ['--noprofile', '--norc', join(worker, 'scripts/provision.sh'), 'check'], {
           cwd: worker, timeout: 10_000, killSignal: 'SIGKILL', env: {
-            ...clean, PATH: bin, CF_API: api, ZONE_NAME: 'chimneys.ai',
+            ...clean, PATH: bin, CF_API: api, ZONE_NAME: 'yusea-go.invalid',
             CF_ACCOUNT_ID: account, CF_KV_QUOTA_ID: account, CF_TOKEN_FILE: join(dir, 'token'),
             CF_ACCOUNT_ID_FILE: join(dir, 'absent-account'), CF_KV_QUOTA_ID_FILE: join(dir, 'absent-kv'),
             ADMIN_FILE: join(dir, 'unused-admin'), TEST_TOKEN: token, TEST_ZONE: zone, TEST_RESPONSES: responses,
@@ -89,8 +89,8 @@ it.each(['multiple accounts', 'wrong account response', 'single account'])(
         expect(result.stderr).toContain('is on another account');
         expect(readFileSync(join(dir, 'curl.log'), 'utf8').trim().split('\n')).toHaveLength(1);
       } else {
-        expect(result.stdout).toContain(`zone chimneys.ai: ${zone} (account ${account})`);
-        expect(result.stdout).toContain('domain: go.chimneys.ai');
+        expect(result.stdout).toContain(`zone yusea-go.invalid: ${zone} (account ${account})`);
+        expect(result.stdout).toContain('domain: yusea-go.invalid');
       }
     } finally {
       rmSync(dir, { recursive: true, force: true });

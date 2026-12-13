@@ -9,7 +9,7 @@ const forbidden = join(worker, 'test/publish-fakes/forbidden');
 // Reuse the fixed account/KV and beta token fixtures; no live credentials.
 const account = '0123456789abcdef0123456789abcdef';
 const token = 'dshc_' + 'A'.repeat(43);
-const zoneName = 'chimneys.ai';
+const zoneName = 'yusea-go.invalid';
 const api = 'http://127.0.0.1/client/v4';
 
 const curl = `#!/usr/bin/env bash

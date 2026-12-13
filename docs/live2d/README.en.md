@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # Companion room · Live2D model guide
 
 > For model authors and anyone who wants to import their own model. By the end you should know how to make an asset pack that loads, stands on the stage, turns its head, blinks and reacts to touch — and exactly what a fitting (adapter) can and cannot do.
@@ -214,7 +216,7 @@ Semantics: `set(v) = clamp(v*scale + offset, nativeMin, nativeMax)`; `add(d) = c
 - **Workshop companion packs are `character/` only**: no runtime; the installer must already have one on the phone (otherwise an error, no auto-download). Server limits: ≤1000 files, ≤32 MiB per file, ≤8 MiB per JSON, textures ≤8192 per side, ≤256 MiB expanded, ≤50 MiB zipped; moc3 must have the `MOC3` header with enum 1–6; `character.json` must have `name`/`model`, with consistent `author`/`license`/`source`; every reference in every model3 must exist in the character directory.
 - **Workshop export rebuilds data**: only referenced files and known fields are kept; unknown config, UserData, motion event text, audio and Sound references are dropped; explicitly named `LICENSE`/`COPYING`/`NOTICE` texts are kept. The fitting keeps params/emotions/actions/zones/tail/pose/framing.
 - **Sharing the zip directly** also works: the other person imports it manually. Model copyrights, permissions and Live2D terms remain the sharer's responsibility.
-- **Workshop endpoint**: the Workshop is hosted at `go.chimneys.ai` and enabled by default. If the "Workshop" entry is missing, the build was compiled with `DSH_WORKSHOP_ORIGIN` set to an empty string.
+- **Workshop endpoint**: the Workshop is hosted at `yusea-GO 仓库` and enabled by default. If the "Workshop" entry is missing, the build was compiled with `DSH_WORKSHOP_ORIGIN` set to an empty string.
 - **Live2D terms**: an application that can load arbitrary user models falls under Live2D's Expandable Application terms; Live2D states that fully free applications are in principle not approved. The bundled whale-girl was separately licensed from its author. Before publicly distributing third-party models, clarify the terms with Live2D (the repo still lists this as unconfirmed).
 
 ## 8. Explicitly unsupported / refused

@@ -1,6 +1,6 @@
 // Market & Workshop interaction stats: deduplicated installs/downloads,
 // idempotent likes, structured reaction tags, 14-day trending scores, and
-// static R2 snapshot publishing (dl.chimneys.ai/market/stats.json).
+// static R2 snapshot publishing (yusea-go.invalid/market/stats.json).
 //
 // Write routes (Ed25519 signed, IP-guarded, no raw pubkey or IP stored):
 //   POST /api/market/v1/install      record one deduplicated install
@@ -8,7 +8,7 @@
 //   PUT  /api/market/v1/reactions    idempotent 0..2 whitelist reaction tags
 //   GET  /api/market/v1/me           recover this device's likes & reactions
 //
-// Public read fallback (primary reads go directly to dl.chimneys.ai):
+// Public read fallback (primary reads go directly to yusea-go.invalid):
 //   GET|HEAD /market/stats.json
 
 import { json, readCapped } from './api';

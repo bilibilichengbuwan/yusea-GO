@@ -35,7 +35,7 @@ void main() {
   group('landing page', () {
     test('lives on the share host; old github.io links still read', () {
       expect(shareLandingUrl, '$shareHostOrigin/share/');
-      expect(shareLandingUrl, 'https://go.chimneys.ai/share/');
+      expect(shareLandingUrl, 'https://yusea-go.invalid/share/');
       const code = 'abc123.ABCDEFGH';
       for (final base in [shareLandingUrl, ...legacyShareLandingUrls]) {
         final uri = Uri.parse('$base#p=$code');
@@ -47,7 +47,7 @@ void main() {
       expect(isLandingUri(Uri.parse('https://go.dshtui.com/c/')), isFalse);
       expect(
         ShareLink.inline(ShareLink.parse(Uri.parse('dshgo://share/plugin?p=$code'))!.kind!, code).webLink,
-        startsWith('https://go.chimneys.ai/share/#p='),
+        startsWith('https://yusea-go.invalid/share/#p='),
       );
     });
   });
@@ -128,7 +128,7 @@ void main() {
         await pumpFrames(tester, 6);
         expect(find.byType(ReplayPage), findsOneWidget);
         expect(find.text('修复登录重复提交'), findsWidgets);
-        expect(host.requests.single.url.toString(), 'https://go.chimneys.ai/api/v1/c/M000000001');
+        expect(host.requests.single.url.toString(), 'https://yusea-go.invalid/api/v1/c/M000000001');
       });
     }
 

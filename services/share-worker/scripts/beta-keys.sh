@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Access keys and app channel tokens for go.chimneys.ai/beta
+# Access keys and app channel tokens for yusea-go.invalid/beta
 # (src/beta-auth.ts).
 #
 #   CF_TOKEN_FILE=<file> scripts/beta-keys.sh init

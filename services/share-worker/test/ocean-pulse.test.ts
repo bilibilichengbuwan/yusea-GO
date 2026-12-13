@@ -4,7 +4,7 @@ import { resetStatsMemo } from '../src/stats';
 import { makeCtx, makeEnv } from './fakes';
 import { SqliteDoStorage } from './sqlite-do-storage';
 
-const URL = 'https://go.chimneys.ai/api/ocean/v1/pulse';
+const URL = 'https://yusea-go.invalid/api/ocean/v1/pulse';
 const DAY = 86_400_000;
 const MIDNIGHT = Date.parse('2026-12-08T16:00:00Z'); // UTC+8
 const START = MIDNIGHT - 3_600_000;

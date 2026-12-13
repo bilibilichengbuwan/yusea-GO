@@ -1,12 +1,12 @@
-// Where the dsh-go forum lives and how the app signs in to it (a self-hosted
-// Discourse, server kit in infra/forum/, deploy steps in docs/forum/deploy.md).
+// Forum sign-in configuration. yusea-GO ships no default forum; users can
+// point the app at their own Discourse in forum settings.
 
-/// The forum's address (docs/forum/deploy.md). An address set in 论坛设置
-/// wins over it.
+/// The forum's default address (empty in yusea-GO). An address set in
+/// forum settings wins over it.
 const forumDefaultBaseUrl = ''; // yusea-GO baseline: no default forum; set one in forum settings
 
 /// Where Discourse sends the encrypted User API Key. Must be listed in the
-/// site setting `allowed_user_api_auth_redirects` (infra/forum/settings) and
+/// site setting `allowed_user_api_auth_redirects` and
 /// match exactly: Discourse compares path and query too.
 const forumAuthRedirect = 'dshgo://forum/auth';
 

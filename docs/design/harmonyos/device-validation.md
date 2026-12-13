@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 鸿蒙真机验证清单与放行条件
 
 Linux 单测、公开 SDK 严格 ArkTS 编译、`--hms-stubs` 占位编译、完整未签名 HAP 与真机运行属于不同验证层；**不可用低层通过替代真机结论**。上机步骤见 [first-device.md](first-device.md)，全量离线门禁见 [`tooling/ohos/GATES.zh.md`](../../../tooling/ohos/GATES.zh.md)。

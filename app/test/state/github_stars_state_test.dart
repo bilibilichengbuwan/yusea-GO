@@ -25,7 +25,7 @@ void main() {
     addTearDown(container.dispose);
     final asked = await _refresh(container, (_) => http.Response(jsonEncode({'stars': 41460}), 200));
     expect(container.read(githubStarsProvider), 41460);
-    expect(asked, ['go.chimneys.ai']);
+    expect(asked, ['yusea-go.invalid']);
   });
 
   test('with the share host turned away by GitHub, the phone asks GitHub itself', () async {
@@ -38,7 +38,7 @@ void main() {
           : http.Response(jsonEncode({'error': 'unavailable'}), 503),
     );
     expect(container.read(githubStarsProvider), 41461);
-    expect(asked, ['go.chimneys.ai', 'api.github.com']);
+    expect(asked, ['yusea-go.invalid', 'api.github.com']);
   });
 
   test('asks at most once in ten minutes, answered or not', () async {

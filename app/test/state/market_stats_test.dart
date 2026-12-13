@@ -103,16 +103,16 @@ void main() {
       Future<MarketStatsFile> fetcher(Uri url, {String? etag}) async {
         requests.add(etag == null ? '$url' : '$url $etag');
         if (failAll) throw const SocketException('offline');
-        if (failPrimary && url.host == 'dl.chimneys.ai') {
+        if (failPrimary && url.host == 'yusea-go.invalid') {
           throw const SocketException('primary down');
         }
         const tag = '"stats-v1"';
         return (text: etag == tag ? null : _sampleStatsJson, etag: tag);
       }
 
-      // First load from primary dl.chimneys.ai.
+      // First load from primary yusea-go.invalid.
       final first = await fetchMarketStats(get: fetcher, now: () => clock);
-      expect(requests, ['https://dl.chimneys.ai/market/stats.json']);
+      expect(requests, ['https://yusea-go.invalid/market/stats.json']);
       final media = first.pluginStats('@dsh-go/media');
       expect(media?.downloads, 1280);
       expect(media?.likes, 312);
@@ -135,16 +135,16 @@ void main() {
       // Past 10 minutes: sends If-None-Match and renews on 304.
       clock = clock.add(const Duration(seconds: 2));
       final revalidated = await fetchMarketStats(get: fetcher, now: () => clock);
-      expect(requests, ['https://dl.chimneys.ai/market/stats.json "stats-v1"']);
+      expect(requests, ['https://yusea-go.invalid/market/stats.json "stats-v1"']);
       expect(revalidated.workshopStats('pet', 'deepy-whale')?.authorIslandNo, 42);
 
-      // Primary fails on explicit refresh -> falls back to go.chimneys.ai without stale primary ETag.
+      // Primary fails on explicit refresh -> falls back to yusea-go.invalid without stale primary ETag.
       requests.clear();
       failPrimary = true;
       final mirrored = await fetchMarketStats(get: fetcher, refresh: true, now: () => clock);
       expect(requests, [
-        'https://dl.chimneys.ai/market/stats.json "stats-v1"',
-        'https://go.chimneys.ai/market/stats.json',
+        'https://yusea-go.invalid/market/stats.json "stats-v1"',
+        'https://yusea-go.invalid/market/stats.json',
       ]);
       expect(mirrored.pluginStats('@dsh-go/media')?.downloads, 1280);
 

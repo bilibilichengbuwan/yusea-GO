@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 插件接缝、网页岛与插件市场
 
 职责：定义第三方网页插件接入原生 UI 的座位规划（原生适配器优先、网页岛兜底）、声明式界面自定义（`ui.json`）及插件市场索引与风险标记契约。原生插件传输协议与视图格式另见 [native-plugins-protocol.md](native-plugins-protocol.md)、[native-plugins-views.md](native-plugins-views.md)；插件配置页见 [plugin-config.md](plugin-config.md)。
@@ -34,8 +36,8 @@
 
 ## 3. 插件市场（解耦双视图、分类/标签与互动统计）
 
-- **解耦双视图**：**DSH Go 市场**（默认，`officialMarketProvider`，支持全部 / 官方 / 适配 DSH Go 筛选）与 **社区目录**（默认 **DSH Market Pro** `https://dsh-market-pro.com/index.json` + jsDelivr 镜像回退，页内一键切 **dshfind** `https://api.dshfind.com/market/dsh-index.json`）；两视图独立加载、互不阻塞，同名包命中官方索引时沿用官方标记、锁定版本与风险标志。
-- **官方索引地址与同步**：GitHub Pages 生成 `index.json`（format-1）、`dsh-go.json`（sidecar schema 1）与 `audit.json`；Worker Cron 每 10 分钟校验同步至公开桶 `dl.chimneys.ai/market/`（Worker 后备 `go.chimneys.ai/market/`）。
+- **解耦双视图**：**yusea-GO 市场**（默认，`officialMarketProvider`，支持全部 / 官方 / 适配 yusea-GO 筛选）与 **社区目录**（默认 **DSH Market Pro** `https://dsh-market-pro.com/index.json` + jsDelivr 镜像回退，页内一键切 **dshfind** `https://api.dshfind.com/market/dsh-index.json`）；两视图独立加载、互不阻塞，同名包命中官方索引时沿用官方标记、锁定版本与风险标志。
+- **官方索引地址与同步**：GitHub Pages 生成 `index.json`（format-1）、`dsh-go.json`（sidecar schema 1）与 `audit.json`；Worker Cron 每 10 分钟校验同步至公开桶 `yusea-GO Releases/market/`（Worker 后备 `yusea-GO 仓库/market/`）。
 - **分类/标签与互动统计**：10 个受控分类 + 18 个推荐标签规范；`MarketStats` SQLite DO（`app/lib/state/market_stats.dart`、`app/lib/ui/plugins/engagement_widgets.dart`）提供免登录点赞、口碑短签、匿名去重安装计数与 4 种排序（默认/热门/最多安装/最多赞）。
 - **风控与平台限制**：自动检查产生的风险标志（`flag`）在卡片与详情中显式展示；社区目录非官方审查源。鸿蒙本机拒绝 pnpm 安装/更新/卸载（见 `docs/design/harmonyos/runtime-architecture.md`）。
 

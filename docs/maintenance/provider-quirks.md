@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 上游模型 Provider 兼容补丁与边界
 
 汇总 DSH 引擎中针对上游模型服务与 SDK（`@earendil-works/pi-ai`、`@deepseek-ai/dsh-llm-deepseek`）的长期有效兼容契约。各补丁对应 `runtime/patches/` 公共链（Android 与 OHOS 同位登记）及同名测试；无真实 `DSH_TEST_PREFIX` / `DSH_PREFIX` 时单测会 skip，不得记为通过。

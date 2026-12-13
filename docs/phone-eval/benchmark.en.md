@@ -1,8 +1,10 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # Discrete-event phone benchmark
 
 [中文](benchmark.md) · [Evaluation workflow](README.en.md)
 
-This document describes the current single-request benchmark. The four resources from before the launch-wait change remain available at [fixed commit b4870a01](https://github.com/ccch1mneyyy/dsh-Go/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone); current resources with the same names do not represent that historical run.
+This document describes the current single-request benchmark. The four resources from before the launch-wait change remain available at [fixed commit b4870a01](https://github.com/bilibilichengbuwan/yusea-GO/tree/b4870a01768e46016852cb8c54b162a70755e24e/app/android/app/src/test/resources/phone); current resources with the same names do not represent that historical run.
 
 These JVM benchmarks feed deterministic device screens, accessibility events and scripted model requests through production `PhoneCore`. The 25 scenarios cover search, forms, toggles, paging, ads, slow navigation, continuous events, duplicate labels, keyboards, denied confirmations, handoffs, collection, background routing and text fallback boundaries. The default uses the baseline wait policy; neither establishes real-device speed or success rates.
 

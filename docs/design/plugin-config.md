@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 插件配置的原生页（`plugin-config`）
 
 职责：定义 App 原生渲染并编辑第三方插件完整配置（含非 volatile 字段）的双数据源协议、安全白名单与凭据绑定边界。供 [docs/plugins/native-for-free.md](../plugins/native-for-free.md) 与实现模块对照。

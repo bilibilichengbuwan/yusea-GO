@@ -20,7 +20,7 @@ import { PetBucket } from './pet-market-fakes';
 import { SqliteDoStorage } from './sqlite-do-storage';
 import { metaFor, pet } from './workshop-fixtures';
 
-const ORIGIN = 'https://go.chimneys.ai';
+const ORIGIN = 'https://yusea-go.invalid';
 const DAY_MS = 86_400_000;
 const BASE_TIME = Date.parse('2026-12-10T04:00:00.000Z'); // 2026-12-10 12:00 UTC+8
 
@@ -513,7 +513,7 @@ describe('publishMarketStats, WhaleIsland /lookup, passive Workshop download, an
     };
     const index = {
       format: 1,
-      title: { en: 'DSH Go' },
+      title: { en: 'yusea-GO' },
       plugins: [{ name: '@dsh-go/media', versions: [{ version: '1.0.0', source: { type: 'npm' } }] }],
     };
     const sidecar = { schema: 1, generatedAt: '2026-12-10T00:00:00Z', plugins: { '@dsh-go/media': entry } };

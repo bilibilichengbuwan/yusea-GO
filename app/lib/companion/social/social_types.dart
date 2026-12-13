@@ -196,7 +196,7 @@ class SocialOuting {
 class SocialInvite {
   const SocialInvite({required this.link, required this.expiresAt});
 
-  /// `https://go.chimneys.ai/f#v1.…`; a scanned or pasted copy goes back to
+  /// `https://yusea-go.invalid/f#v1.…`; a scanned or pasted copy goes back to
   /// [CompanionSocialController.acceptInvite].
   final Uri link;
   final DateTime expiresAt;

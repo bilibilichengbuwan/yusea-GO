@@ -80,7 +80,7 @@ class FakeSocialController extends CompanionSocialController {
   @override
   Future<SocialInvite> createInvite() async => SocialInvite(
     link: Uri.parse(
-      'https://go.chimneys.ai/f#v1.3f9a0c1d2e4b5a6c7d8e.Zm9vYmFyYmF6cXV4.cXV4YmF6YmFyZm9v.dG9rZW4tc2FtcGxl',
+      'https://yusea-go.invalid/f#v1.3f9a0c1d2e4b5a6c7d8e.Zm9vYmFyYmF6cXV4.cXV4YmF6YmFyZm9v.dG9rZW4tc2FtcGxl',
     ),
     expiresAt: DateTime.now().add(const Duration(minutes: 30)),
   );

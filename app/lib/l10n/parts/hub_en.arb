@@ -149,7 +149,7 @@
   "hubTableTintFollowHint": "Header tint only, body follows the reply",
   "hubTableTintNoneHint": "Grid lines only, the lightest",
   "hubAbout": "About yusea-GO",
-  "hubAboutAuthor": "Original author of yusea-GO",
+  "hubAboutAuthor": "Upstream project (credits)",
   "hubAboutWebsite": "Personal website",
   "hubAboutBilibili": "Bilibili profile",
   "hubAboutX": "X profile",

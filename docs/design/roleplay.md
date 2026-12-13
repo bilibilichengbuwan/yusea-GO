@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 酒馆（SillyTavern 兼容层与 Agent 增强层）
 
 职责：定义手机端本地独立运行的酒馆引擎（`packages/dsh_tavern`）与原生画布 UI（`app/lib/tavern/`、`app/lib/ui/tavern/`），涵盖 SillyTavern（ST）全链路兼容、规则层驱动的状态/导演/群像/记忆增强及前端卡隔离渲染。

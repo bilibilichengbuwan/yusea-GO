@@ -8,7 +8,7 @@ void main() {
   final data = jsonDecode(File('test/fixtures/social/fish_card_v2.json').readAsStringSync()) as Map;
   final card = data['card'] as Map;
   final link =
-      "https://go.chimneys.ai/f#v1.${card['fishId']}.${card['publicKey']}.${card['signingKey']}.AAAAAAAAAAAAAAAAAAAAAA";
+      "https://yusea-go.invalid/f#v1.${card['fishId']}.${card['publicKey']}.${card['signingKey']}.AAAAAAAAAAAAAAAAAAAAAA";
 
   test('finds complete invitations in shared chat text', () {
     for (final text in [link, '结契码:$link', '来加我$link。', 'Meet me at $link.', '「$link」', '"$link"', '结契码：[$link]']) {
@@ -24,7 +24,7 @@ void main() {
       '[$link.extra]',
       'https://example.org/?next=$link',
       link.replaceFirst('/f#', '/f/extra#'),
-      link.replaceFirst('go.chimneys.ai', 'go.chimneys.ai.example.org'),
+      link.replaceFirst('yusea-go.invalid', 'yusea-go.invalid.example.org'),
     ]) {
       expect(SocialInviteCode.fromText(text), isNull);
     }

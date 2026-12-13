@@ -37,7 +37,7 @@ import {
 import { makeCtx, makeEnv, workerFirst } from './fakes';
 import { SqliteDoStorage } from './sqlite-do-storage';
 
-const ORIGIN = 'https://go.chimneys.ai';
+const ORIGIN = 'https://yusea-go.invalid';
 const T0 = Date.parse('2026-12-07T10:00:00.000Z');
 const SAMPLE_SALT = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 const SAMPLE_FISH_ID = 'd7a11e555b7954378658';

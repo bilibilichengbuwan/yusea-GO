@@ -2,12 +2,12 @@
 /// configured here; the conventions and trade-offs are in `docs/release.md`.
 ///
 /// Checks compare our own release feed and GitHub's manifest. Beta builds
-/// also compare their channel ([UpdateChannel], `go.chimneys.ai/beta/update.json`).
+/// also compare their channel ([UpdateChannel], `yusea-go.invalid/beta/update.json`).
 /// The GitHub API backs up its manifest; public accelerators are a last resort.
 ///
 /// Build-time overrides (no code change needed):
 /// - `--dart-define=DSH_UPDATE_CHANNEL=run` locks the build to the public
-///   preview track (`dl.chimneys.ai/run/update.json`, no GitHub or mirrors);
+///   preview track (`yusea-go.invalid/run/update.json`, no GitHub or mirrors);
 /// - `--dart-define=DSH_BETA_CHANNEL_ORIGIN=https://example.com` moves the beta
 ///   channel;
 /// - `--dart-define=DSH_UPDATE_MIRROR=https://example.com` moves the copy of

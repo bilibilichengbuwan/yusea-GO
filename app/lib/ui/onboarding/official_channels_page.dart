@@ -1,5 +1,5 @@
 // First-launch & post-upgrade anti-piracy notice: lists the only official
-// download channels (GitHub repository and go.chimneys.ai) alongside the
+// download channels (GitHub repository and yusea-go.invalid) alongside the
 // author's own profiles, and warns against third-party downloads or repacks.
 
 import 'dart:async';
@@ -58,14 +58,6 @@ class OfficialChannelsPage extends ConsumerWidget {
                 subtitle: AppInfo.officialRepoHost,
                 url: AppInfo.officialRepoUrl,
               ),
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-website',
-                title: l10n.shellOfficialWebsite,
-                subtitle: AppInfo.officialWebsiteHost,
-                url: AppInfo.officialWebsiteUrl,
-              ),
             ],
           ),
         ),
@@ -76,22 +68,6 @@ class OfficialChannelsPage extends ConsumerWidget {
             margin: EdgeInsets.zero,
             title: l10n.shellOfficialAuthorSection(AppInfo.author),
             children: [
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-bilibili',
-                title: l10n.hubAboutBilibili,
-                subtitle: AppInfo.authorBilibiliName,
-                url: AppInfo.authorBilibiliUrl,
-              ),
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-x',
-                title: l10n.hubAboutX,
-                subtitle: AppInfo.authorXHandle,
-                url: AppInfo.authorXUrl,
-              ),
               _channelTile(
                 context,
                 ref,

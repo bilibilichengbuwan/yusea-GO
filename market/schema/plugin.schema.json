@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://go.chimneys.ai/schema/market/plugin.schema.json",
+  "$id": "https://yusea-go.invalid/schema/market/plugin.schema.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "version", "title", "summary", "category"],

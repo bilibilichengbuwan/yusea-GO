@@ -51,7 +51,7 @@ function makeDist(version) {
   const patch = file(patchName(version), 70_000);
   writeFileSync(join(dir, 'SHA256SUMS'), sums.join('\n') + '\n');
   writeFileSync(join(dir, 'update.json'), JSON.stringify({
-    schema: 1, version: `${version}+10291200`, tag: `v${version}`, title: `DSH Go ${version}`, publishedAt: '2026-10-29T04:00:00Z',
+    schema: 1, version: `${version}+10291200`, tag: `v${version}`, title: `yusea-GO ${version}`, publishedAt: '2026-10-29T04:00:00Z',
     notes: '', page: `https://github.com/ccch1mneyyy/dsh-go/releases/tag/v${version}`, assets,
     patches: { arm64: [{ from: 'ab'.repeat(32), fromVersion: '0.9.0+10200000', ...patch }] },
   }, null, 2));
@@ -150,7 +150,7 @@ function dryRuns() {
     `r2:dshgo-dl/download/${VERSION}/${patchName(VERSION)} --header-upload 'Content-Type: application/octet-stream' --header-upload ${immutable}`,
     `r2:dshgo-dl/download/${VERSION}/update.json --header-upload 'Content-Type: application/json; charset=utf-8' --header-upload ${immutable}`,
     "r2:dshgo-dl/update.json --header-upload 'Content-Type: application/json; charset=utf-8' --header-upload 'Cache-Control: public, max-age=300'",
-    `"url": "https://dl.chimneys.ai/download/${VERSION}/${apk}"`, `"name": "${patchName(VERSION)}"`]) {
+    `"url": "https://yusea-go.invalid/download/${VERSION}/${apk}"`, `"name": "${patchName(VERSION)}"`]) {
     check(oss.out.includes(s), `dry run prints: ${s}`);
   }
   check(oss.out.indexOf('gh release edit') > oss.out.lastIndexOf('gh release download'), 'dry run: GitHub goes public only after every download');
@@ -168,7 +168,7 @@ function dryRuns() {
   check(noDl.code === 0 && noDl.out.includes('routes: global\n') && !noDl.out.includes('dshgo-dl'), 'an empty DL_BASE_URL turns dl off', noDl.out);
   const fromWrangler = publish(dist, ['--dry-run'], { PATH });
   check(fromWrangler.code === 0 && fromWrangler.out.includes('skipped: CN_BASE_URL is empty in wrangler.jsonc'), "CN_BASE_URL defaults to wrangler.jsonc's", fromWrangler.out);
-  check(fromWrangler.out.includes('routes: global dl (dl: dshgo-dl, https://dl.chimneys.ai/)'), "dl is on by default, DL_BASE_URL from wrangler.jsonc's", fromWrangler.out);
+  check(fromWrangler.out.includes('routes: global dl (dl: dshgo-dl, https://yusea-go.invalid/)'), "dl is on by default, DL_BASE_URL from wrangler.jsonc's", fromWrangler.out);
   const otherDl = publish(dist, ['--dry-run'], { PATH, CN_BASE_URL: '', DL_BUCKET: 'my-dl', DL_BASE_URL: 'https://dl.example.com' });
   check(otherDl.out.includes(`r2:my-dl/download/${VERSION}/`) && otherDl.out.includes(`download dl ${patchName(VERSION)}`) && otherDl.out.includes(`"url": "https://dl.example.com/download/${VERSION}/`), 'DL_BUCKET and DL_BASE_URL (its trailing slash added)', otherDl.out);
   // A prerelease: the beta channel gets it, dl's root update.json doesn't.
@@ -201,7 +201,7 @@ function dryRuns() {
       runDry.out.includes(`r2:dshgo-dl/run/${RUN_VER}/${runApk}`) &&
       runDry.out.includes(`r2:dshgo-dl/run/${RUN_VER}/update.json`) &&
       runDry.out.includes('r2:dshgo-dl/run/update.json') &&
-      runDry.out.includes(`"url": "https://dl.chimneys.ai/run/${RUN_VER}/${runApk}"`) &&
+      runDry.out.includes(`"url": "https://yusea-go.invalid/run/${RUN_VER}/${runApk}"`) &&
       !runDry.out.includes('dshgo-share/beta') &&
       !runDry.out.includes('r2:dshgo-dl/update.json'),
     'run channel dry run targets only dshgo-dl/run/ and needs no beta token',
@@ -210,7 +210,7 @@ function dryRuns() {
   const runMisused = publish(runDist, ['--dry-run'], { PATH, CN_BASE_URL: '' });
   check(runMisused.code === 1 && runMisused.out.includes('pass --run'), 'DSH Run dist is refused without --run', runMisused.out);
   const releaseMisused = publish(dist, ['--run', '--dry-run'], { PATH });
-  check(releaseMisused.code === 1 && releaseMisused.out.includes('--channel run'), 'DSH Go dist is refused with --run', releaseMisused.out);
+  check(releaseMisused.code === 1 && releaseMisused.out.includes('--channel run'), 'yusea-GO dist is refused with --run', releaseMisused.out);
   const runGithub = publish(runDist, ['--run', '--github', '--dry-run'], { PATH });
   check(runGithub.code === 1 && runGithub.out.includes('not GitHub'), '--run refuses --github', runGithub.out);
   check(publish(dist, ['--dry-run', '--skip-verify', '--no-latest'], { PATH, CN_BASE_URL: '' }).code === 0, '--skip-verify --no-latest is fine');
@@ -292,7 +292,7 @@ async function realRun(mode, provider) {
     check(readFileSync(join(served, 'dl', 'download', VERSION, 'update.json'), 'utf8') === readFileSync(join(served, 'dl', 'update.json'), 'utf8'), `${mode}: dl keeps the version's copy`);
     const gh = JSON.parse(readFileSync(join(served, 'gh', tag, 'update.json'), 'utf8'));
     const release = JSON.parse(readFileSync(join(served, 'gh', tag, '.release.json'), 'utf8'));
-    check(!existsSync(join(served, 'gh', '_drafts', tag)) && release.title === `DSH Go ${VERSION}` && /### 中文\n[\s\S]+\n### English\n/.test(release.notes), `${mode}: GitHub release published, notes from the changelog`);
+    check(!existsSync(join(served, 'gh', '_drafts', tag)) && release.title === `yusea-GO ${VERSION}` && /### 中文\n[\s\S]+\n### English\n/.test(release.notes), `${mode}: GitHub release published, notes from the changelog`);
     check(!('url' in gh.assets.arm64) && !('routes' in gh) && gh.notesByLocale.en, `${mode}: GitHub's update.json lets the app use GitHub URLs`);
     check(existsSync(join(served, 'gh', tag, patchName(VERSION))) && gh.patches.arm64[0].sha256 === dl.patches.arm64[0].sha256 && release.notes.includes('`*.dshdelta`'), `${mode}: GitHub has the patch too, and says what it is`);
     check(!existsSync(join(served, 'gh', tag, `dsh-go-${VERSION}-x64.apk`)) && existsSync(join(served, 'gh', tag, `dsh-go-${VERSION}-arm64.apk`))

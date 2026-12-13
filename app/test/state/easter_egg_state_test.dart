@@ -47,13 +47,13 @@ void main() {
     expect(restored.unlockedBadgeWireIds, ['chimney_knocker', 'cabin_confidant']);
   });
 
-  test('night watch window and pre-unlock chimneys.ai visit credit badges accurately', () async {
+  test('night watch window and pre-unlock yusea-go.invalid visit credit badges accurately', () async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(easterEggProvider.notifier);
     await notifier.ready;
 
-    // Tapping chimneys.ai before finding the secret door remembers the visit without unlocking early.
+    // Tapping yusea-go.invalid before finding the secret door remembers the visit without unlocking early.
     expect(notifier.markHorizonVisited(now: DateTime(2026, 12, 7, 1, 15)), isFalse);
     expect(container.read(easterEggProvider).isUnlocked, isFalse);
 

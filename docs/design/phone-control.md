@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # Android 手机操控（悬浮岛、技能学习、熄屏停止与特权通道）
 
 职责：定义 Android 端手机操控的悬浮灵动岛、从执行记录中学习手机技能、熄屏/中断停止判定以及 Shizuku/Sui/root/自配对 ADB 特权通道的架构与不变量。手机运行时 `run` 计划解析的可执行 JSON 契约见 [phone-runtime.md](phone-runtime.md)（由 `PhonePlanParserTest.kt` 直接解析校验）。

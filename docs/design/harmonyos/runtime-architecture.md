@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 鸿蒙本机运行时架构与契约
 
 汇总鸿蒙进程内 Node 引擎的宿主契约、符号隔离、单归档安装、固定目录、托管技能、能力协议、生命周期恢复及插件包管理边界。
@@ -48,7 +50,7 @@ Ark 模块使用系统 `napi_*`，Node 引擎及自编 addon 使用改名后的 
 | 持久脱敏引擎日志 | `<filesDir>/dsh-runtime/engine.log` 与 `.1` |
 | `guestRoot`（`dsh/runtime` 返回值） | `<filesDir>/runtime/rootfs` |
 | `HOME` / `DSH_HOME` / `DSH_AGENTS_HOME` | `<guestRoot>/root` / `root/.dsh` / `root/.agents` |
-| 唯一工作区 / 用户交付目录 | `<guestRoot>/root/workspace` / `root/workspace/DSH-Go` |
+| 唯一工作区 / 用户交付目录 | `<guestRoot>/root/workspace` / `root/workspace/yusea-GO` |
 | 托管技能目录 | `<guestRoot>/root/.dsh/skills/<name>` |
 | 诊断 Markdown | `<DSH_HOME>/dsh-app/diagnostics.md` |
 

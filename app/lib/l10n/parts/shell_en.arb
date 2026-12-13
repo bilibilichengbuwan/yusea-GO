@@ -44,7 +44,7 @@
   "shellOfficialDownloadSection": "Official download channels",
   "shellOfficialGithubRepo": "GitHub repository",
   "shellOfficialWebsite": "Official website",
-  "shellOfficialAuthorSection": "Author profiles · {author}",
+  "shellOfficialAuthorSection": "Upstream project · {author}",
   "shellOfficialChannelsContinue": "I understand, continue",
   "shellUsagePrivacyNotice": "Use and privacy notice",
   "shellUsageTermsTitle": "Open-source license and use",

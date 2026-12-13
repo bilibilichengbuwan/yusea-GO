@@ -183,13 +183,13 @@ void main() {
     final back = HostedLink.fromJson(jsonDecode(jsonEncode(link.toJson())))!;
     expect(back.url, link.url);
     final legacy = HostedLink.fromJson({...link.toJson(), 'origin': 'https://go.dshtui.com'})!;
-    expect(legacy.url, 'https://go.chimneys.ai/c/${link.id}#k=${link.key}');
+    expect(legacy.url, 'https://yusea-go.invalid/c/${link.id}#k=${link.key}');
     expect(legacy.deleteToken, link.deleteToken);
     expect(back.deleteToken, 'tok');
     expect(back.expiresAt, link.expiresAt);
     expect(back.ttl, HostedTtl.month);
     expect(HostedLink.fromJson({'id': 'bad'}), isNull);
     expect(HostedLink.fromJson({...link.toJson(), 'k': 'short'}), isNull);
-    expect(HostedLink.fromJson({...link.toJson(), 'origin': 'http://evil'})!.origin, 'https://go.chimneys.ai');
+    expect(HostedLink.fromJson({...link.toJson(), 'origin': 'http://evil'})!.origin, 'https://yusea-go.invalid');
   });
 }

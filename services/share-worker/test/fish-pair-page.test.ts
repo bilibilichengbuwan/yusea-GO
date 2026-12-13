@@ -3,7 +3,7 @@ import { runInNewContext } from 'node:vm';
 import { it, expect } from 'vitest';
 import { makeEnv, serve, workerFirst } from './fakes';
 
-const url = 'https://go.chimneys.ai/f';
+const url = 'https://yusea-go.invalid/f';
 const fragment = '#v1.' + ['f'.repeat(20), 'a'.repeat(43), 'b'.repeat(43), 'c'.repeat(22)].join('.');
 
 it('serves the invitation before static assets, including HEAD', async () => {
@@ -40,13 +40,13 @@ it('serves the invitation before static assets, including HEAD', async () => {
       update = callback;
     } },
   });
-  expect(link.href).toBe('dshgo://go.chimneys.ai/f' + fragment);
+  expect(link.href).toBe('dshgo://yusea-go.invalid/f' + fragment);
   const next = fragment.replace('f'.repeat(20), '1'.repeat(20));
   for (const hash of [next, '', '#v0.invalid', fragment + '.extra', fragment]) {
     location.hash = hash;
     update!();
     const valid = hash === next || hash === fragment;
-    expect(link.href).toBe(valid ? 'dshgo://go.chimneys.ai/f' + hash : '');
+    expect(link.href).toBe(valid ? 'dshgo://yusea-go.invalid/f' + hash : '');
     expect(link.hidden).toBe(!valid);
     expect(missing.hidden).toBe(valid);
   }

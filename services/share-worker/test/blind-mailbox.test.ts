@@ -6,7 +6,7 @@ import { canonicalJson } from '../src/fish-canonical';
 import { FakeLimiter, makeCtx, makeEnv } from './fakes';
 import { SqliteDoStorage } from './sqlite-do-storage';
 
-const ORIGIN = 'https://go.chimneys.ai';
+const ORIGIN = 'https://yusea-go.invalid';
 const START = 1800000000000;
 const FIVE_MIN = 300_000;
 const HOUR = 3_600_000;

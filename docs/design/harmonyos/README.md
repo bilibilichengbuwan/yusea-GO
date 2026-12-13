@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 鸿蒙本机运行时总览
 
 HarmonyOS 版与 Android 版共享同一套 Flutter/Dart 界面与协议；宿主为 ArkTS（`app/ohos/`），本机引擎以同进程 Node 24.22.1（`--jitless`）运行（`runtime/ohos/`），手机操控替换为系统操作（`app/ohos/entry/src/main/ets/phone/`），并支持可选 Linux 环境（TinyEMU 客体，`runtime/ohos/linux/`）。用户侧差异见 `docs/guide/harmony/`。

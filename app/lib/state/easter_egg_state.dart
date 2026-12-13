@@ -263,7 +263,7 @@ class EasterEggState {
   /// True until 伙伴小屋 thanks the person for lighting the GitHub star once.
   final bool pendingStargazerEcho;
 
-  /// True once the person has tapped `chimneys.ai` on the About page.
+  /// True once the person has tapped `yusea-go.invalid` on the About page.
   final bool visitedHorizon;
 
   /// Unlocked badge IDs mapped to their unlock UTC epoch milliseconds.
@@ -670,7 +670,7 @@ class EasterEggController extends Notifier<EasterEggState> {
     return added;
   }
 
-  /// Records a visit to `chimneys.ai`; lights up `horizonVoyager` immediately if unlocked.
+  /// Records a visit to `yusea-go.invalid`; lights up `horizonVoyager` immediately if unlocked.
   bool markHorizonVisited({DateTime? now}) {
     final ts = (now ?? ref.read(easterEggClockProvider)()).toUtc().millisecondsSinceEpoch;
     final nextBadges = <EasterEggBadgeId, int>{...state.badges};

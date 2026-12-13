@@ -18,7 +18,7 @@ const entry = {
 const docs = () => ({
   index: {
     format: 1,
-    title: { en: 'DSH Go' },
+    title: { en: 'yusea-GO' },
     plugins: [{ name: '@scope/plugin', versions: [{ version: '1.2.3', source: { type: 'npm' } }] }],
   },
   sidecar: { schema: 1, generatedAt: '2026-10-30T00:00:00Z', plugins: { '@scope/plugin': structuredClone(entry) } },
@@ -29,7 +29,7 @@ function setup() {
   return { ...env, ...ctx };
 }
 const request = (path: string, method = 'GET', headers?: Record<string, string>) =>
-  new Request('https://go.chimneys.ai' + path, { method, headers });
+  new Request('https://yusea-go.invalid' + path, { method, headers });
 function upstream(data = docs()) {
   return vi
     .spyOn(globalThis, 'fetch')
@@ -64,7 +64,7 @@ describe('market routes', () => {
     expect(r.headers.get('access-control-allow-origin')).toBe('*');
     expect(f).toHaveBeenCalledTimes(2);
     expect(f.mock.calls[0]![1]).toMatchObject({
-      headers: { Accept: 'application/json', 'User-Agent': 'dshgo-share (+https://go.chimneys.ai)' },
+      headers: { Accept: 'application/json', 'User-Agent': 'dshgo-share (+https://yusea-go.invalid)' },
       redirect: 'manual',
     });
     const s = await worker.fetch(request('/market/dsh-go.json'), c.env, c.ctx);
@@ -208,7 +208,7 @@ describe('market routes', () => {
     const d = docs();
     const indexWithTaxonomy = {
       ...d.index,
-      title: { zh: 'DSH Go 插件市场', en: 'DSH Go plugins' },
+      title: { zh: 'yusea-GO 插件市场', en: 'yusea-GO plugins' },
       metadata: {
         categories: {
           usage: { title: { zh: '用量与费用', en: 'Usage & Cost' } },

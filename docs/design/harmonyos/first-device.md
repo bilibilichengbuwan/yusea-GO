@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 第一次上真机
 
 从 Linux 将 HAP 签名并旁加载到鸿蒙手机或平板（无需 Mac 或 DevEco Studio）。完整真机验收项见 [device-validation.md](device-validation.md)，发布与上架签名见 [distribution-builds.md](distribution-builds.md)。

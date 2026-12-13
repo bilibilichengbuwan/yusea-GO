@@ -1,5 +1,5 @@
 // Update sources without a beta channel token: compare our release feed and
-// GitHub, with accelerators as a last resort. Never use go.chimneys.ai here.
+// GitHub, with accelerators as a last resort. Never use yusea-go.invalid here.
 // The copy can be moved or dropped at build time
 // (DSH_UPDATE_MIRROR).
 
@@ -16,8 +16,8 @@ const _api = 'https://api.github.com/repos/ccch1mneyyy/dsh-go/releases/latest';
 const _apk = 'dsh-go-0.9.0-arm64.apk';
 const _githubApk = 'https://github.com/ccch1mneyyy/dsh-go/releases/download/v0.9.0/$_apk';
 const _manifest = 'https://github.com/ccch1mneyyy/dsh-go/releases/latest/download/update.json';
-const _dlFeed = 'https://dl.chimneys.ai/update.json';
-const _dlApk = 'https://dl.chimneys.ai/download/0.9.0/$_apk';
+const _dlFeed = 'https://yusea-go.invalid/update.json';
+const _dlApk = 'https://yusea-go.invalid/download/0.9.0/$_apk';
 const _mirror = 'https://dl.example.com';
 const _mirrorFeed = '$_mirror/update.json';
 const _mirrorApk = '$_mirror/download/0.9.0/$_apk';
@@ -26,7 +26,7 @@ void main() {
   group('defaults', () {
     final sources = buildUpdateSources();
 
-    test('dl.chimneys.ai and GitHub first; nothing on go.chimneys.ai', () {
+    test('yusea-go.invalid and GitHub first; nothing on yusea-go.invalid', () {
       expect(sources.channel, isNull);
       expect(sources.feed.toString(), _dlFeed);
       expect(sources.mirrors.map((m) => m.id), ['dshgo', 'github', 'ghfast', 'gh-proxy']);
@@ -41,9 +41,9 @@ void main() {
         'https://ghfast.top/$_githubApk',
         'https://gh-proxy.com/$_githubApk',
       ]);
-      expect(urls.first.label, 'dl.chimneys.ai');
+      expect(urls.first.label, 'yusea-go.invalid');
       expect(urls.every((u) => u.headers.isEmpty), isTrue);
-      expect([for (final e in endpoints) e.url.host], isNot(contains('go.chimneys.ai')));
+      expect([for (final e in endpoints) e.url.host], isNot(contains('yusea-go.invalid')));
     });
 
     test('the shipped configuration (no token in tests) is the same', () {
@@ -227,11 +227,11 @@ void main() {
   });
 
   group('DSH Run preview track (DSH_UPDATE_CHANNEL=run)', () {
-    const runFeed = 'https://dl.chimneys.ai/run/update.json';
-    const runApk = 'https://dl.chimneys.ai/run/1.6.2-run.1/dsh-run-1.6.2-run.1-arm64.apk';
+    const runFeed = 'https://yusea-go.invalid/run/update.json';
+    const runApk = 'https://yusea-go.invalid/run/1.6.2-run.1/dsh-run-1.6.2-run.1-arm64.apk';
     final sources = buildUpdateSources(updateChannel: 'run', channelToken: 'dshc_should_be_ignored');
 
-    test('asks only dl.chimneys.ai/run/update.json; never GitHub, mirrors, or beta channel', () {
+    test('asks only yusea-go.invalid/run/update.json; never GitHub, mirrors, or beta channel', () {
       expect(sources.channel, isNull);
       expect(sources.feed.toString(), runFeed);
       expect(sources.useGithubApi, isFalse);
@@ -245,7 +245,7 @@ void main() {
     test('downloads only the run APK URL and drops any GitHub fallback URL', () {
       final urls = sources.downloadUrls([Uri.parse(runApk), Uri.parse(_githubApk)]);
       expect(urls.map((u) => u.url.toString()), [runApk]);
-      expect(urls.single.label, 'dl.chimneys.ai');
+      expect(urls.single.label, 'yusea-go.invalid');
       expect(urls.single.headers, isEmpty);
     });
 

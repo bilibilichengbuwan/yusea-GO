@@ -8,7 +8,7 @@ const worker = resolve(__dirname, '..');
 const account = '0123456789abcdef0123456789abcdef';
 const token = 'dshc_' + 'A'.repeat(43);
 const api = 'https://cloudflare.invalid/client/v4';
-const go = 'go.chimneys.ai', fallback = 's.chimneys.ai';
+const go = 'yusea-go.invalid', fallback = 's.yusea-go.invalid';
 
 const curl = `#!/usr/bin/env bash
 set -eu
@@ -25,12 +25,12 @@ if [[ "$3" == PUT && "$path" == "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share
 fi
 [[ "$3" == GET && $# == 8 ]] || deny
 case "$path" in
-  "/zones?name=chimneys.ai"|"/zones?name=chimneys.ai&account.id=$CF_ACCOUNT_ID") file=zone.json ;;
+  "/zones?name=yusea-go.invalid"|"/zones?name=yusea-go.invalid&account.id=$CF_ACCOUNT_ID") file=zone.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/scripts") file=scripts.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/domains?zone_id=$CF_ACCOUNT_ID") file=domains.json ;;
   "/zones/$CF_ACCOUNT_ID/workers/routes") file=routes.json ;;
-  "/zones/$CF_ACCOUNT_ID/dns_records?name=go.chimneys.ai"|"/zones/$CF_ACCOUNT_ID/dns_records?name=s.chimneys.ai") file=empty.json ;;
-  "/zones/$CF_ACCOUNT_ID/dns_records?name=*.chimneys.ai") file=wildcard.json ;;
+  "/zones/$CF_ACCOUNT_ID/dns_records?name=yusea-go.invalid"|"/zones/$CF_ACCOUNT_ID/dns_records?name=s.yusea-go.invalid") file=empty.json ;;
+  "/zones/$CF_ACCOUNT_ID/dns_records?name=*.yusea-go.invalid") file=wildcard.json ;;
   "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
   "/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100"|"/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100&page=1") file=kv.json ;;
   *) deny ;;
@@ -83,7 +83,7 @@ it.each(cases)('preserves domain ownership with $name', async scenario => {
     const result = await new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>(done => {
       execFile(paths[0], ['--noprofile', '--norc', join(worker, 'scripts/provision.sh'), scenario.mode], {
         cwd: worker, timeout: 10_000, killSignal: 'SIGKILL', env: {
-          ...clean, PATH: bin, CF_API: api, ZONE_NAME: 'chimneys.ai',
+          ...clean, PATH: bin, CF_API: api, ZONE_NAME: 'yusea-go.invalid',
           CF_ACCOUNT_ID: account, CF_KV_QUOTA_ID: account, CF_TOKEN_FILE: join(dir, 'token'),
           CF_ACCOUNT_ID_FILE: join(dir, 'absent-account'), CF_KV_QUOTA_ID_FILE: join(dir, 'absent-kv'),
           ADMIN_FILE: join(dir, 'unused-admin'), TEST_TOKEN: token, TEST_RESPONSES: responses,
@@ -109,7 +109,7 @@ it.each(cases)('preserves domain ownership with $name', async scenario => {
     if (scenario.mode === 'apply') {
       expect(result.stderr, detail).toContain(scenario.write
         ? 'setting lifecycle failed'
-        : "a Worker named dshgo-share already exists and isn't on go.chimneys.ai; not touching it");
+        : "a Worker named dshgo-share already exists and isn't on yusea-go.invalid; not touching it");
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -9,15 +9,15 @@
 //   node scripts/workshop-backfill-taxonomy.mjs --dry-run --offline
 //
 //   # 2. Online dry-run against public /market/workshop.json (read-only)
-//   node scripts/workshop-backfill-taxonomy.mjs --dry-run --origin https://go.chimneys.ai
+//   node scripts/workshop-backfill-taxonomy.mjs --dry-run --origin https://yusea-go.invalid
 //
 //   # 3. Online dry-run with admin submissionId resolution (no writes)
 //   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/dshgo-share-admin.txt)" \
-//     node scripts/workshop-backfill-taxonomy.mjs --dry-run --origin https://go.chimneys.ai
+//     node scripts/workshop-backfill-taxonomy.mjs --dry-run --origin https://yusea-go.invalid
 //
 //   # 4. Apply atomic batch patch-meta commits (<=200 items per request)
 //   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/dshgo-share-admin.txt)" \
-//     node scripts/workshop-backfill-taxonomy.mjs --apply --origin https://go.chimneys.ai
+//     node scripts/workshop-backfill-taxonomy.mjs --apply --origin https://yusea-go.invalid
 
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -39,7 +39,7 @@ const defaultManifest = join(here, 'workshop-backfill-135.json');
 const { values } = parseArgs({
   options: {
     manifest: { type: 'string', default: defaultManifest },
-    origin: { type: 'string', default: 'https://go.chimneys.ai' },
+    origin: { type: 'string', default: 'https://yusea-go.invalid' },
     'dry-run': { type: 'boolean', default: false },
     apply: { type: 'boolean', default: false },
     offline: { type: 'boolean', default: false },

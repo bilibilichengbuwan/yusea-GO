@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 朗读、语音输入、语音通话与端上流式 ASR
 
 职责：定义 DeepSeek 云端 TTS/ASR（直连与 Bridge 代理）、逐句朗读、全双工语音通话及 Android 端上 Sherpa-ONNX 流式识别后端的协议与状态契约。鸿蒙端对应通道契约见 [harmonyos/voice-and-speech.md](harmonyos/voice-and-speech.md)。

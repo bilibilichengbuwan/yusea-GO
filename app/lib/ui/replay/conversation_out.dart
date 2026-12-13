@@ -1,5 +1,5 @@
 // Where a shared conversation goes — a `.dshgo` file, a self-contained `.html`
-// or Markdown (the Android share sheet, or Download/DSH-Go), plain text, or a
+// or Markdown (the Android share sheet, or Download/yusea-GO), plain text, or a
 // hosted link (the share host's client, app/lib/share_hosted/). Seams: tests
 // record instead.
 
@@ -94,7 +94,7 @@ class ConversationOut {
   /// The Android share sheet with a link.
   Future<void> shareText(String text) => _share(ShareParams(text: text));
 
-  /// Into `Download/DSH-Go`; returns where it landed.
+  /// Into `Download/yusea-GO`; returns where it landed.
   Future<String> save(String name, String content, ConversationFormat format) async {
     final dir = await Directory('${(await _cacheRoot()).path}/conversation').create(recursive: true);
     // A dismissed sheet can reopen before the native worker reads its source.
@@ -154,7 +154,7 @@ class ConversationLink {
   /// The share host's id, for [ConversationLinkMaker.revoke].
   final String? id;
 
-  /// `go.chimneys.ai/c/a1B2c3D4e5`: the link without its scheme and key.
+  /// `yusea-go.invalid/c/a1B2c3D4e5`: the link without its scheme and key.
   String get display => '${url.host}${url.path}';
 }
 

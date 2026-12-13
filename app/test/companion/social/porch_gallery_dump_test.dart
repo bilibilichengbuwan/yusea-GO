@@ -289,7 +289,7 @@ void main() {
 
         await tester.tap(find.text('结契新邻居'));
         await _settle(tester, 12);
-        await tester.enterText(find.byType(TextField).last, 'https://go.chimneys.ai/f#v1.sample');
+        await tester.enterText(find.byType(TextField).last, 'https://yusea-go.invalid/f#v1.sample');
         await tester.tap(find.widgetWithText(FilledButton, '结契'));
         await _settle(tester, 12);
         await _dump(tester, shot, 'pair-waiting-$mode.png');

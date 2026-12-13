@@ -8,7 +8,7 @@ const worker = resolve(__dirname, '..');
 const account = '0123456789abcdef0123456789abcdef';
 const token = 'dshc_' + 'A'.repeat(43);
 const api = 'https://cloudflare.invalid/client/v4';
-const go = 'go.chimneys.ai', fallback = 's.chimneys.ai';
+const go = 'yusea-go.invalid', fallback = 's.yusea-go.invalid';
 
 const curl = `#!/usr/bin/env bash
 set -eu
@@ -19,12 +19,12 @@ deny() { printf '%s\\n' 'unexpected curl invocation' >>"$FAKE_CURL_UNKNOWN"; exi
 path=\${4#"$CF_API"}
 printf 'GET %s\\n' "$path" >>"$FAKE_CURL_LOG"
 case "$path" in
-  "/zones?name=chimneys.ai"|"/zones?name=chimneys.ai&account.id=$CF_ACCOUNT_ID") file=zone.json ;;
+  "/zones?name=yusea-go.invalid"|"/zones?name=yusea-go.invalid&account.id=$CF_ACCOUNT_ID") file=zone.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/scripts") file=scripts.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/domains?zone_id=$CF_ACCOUNT_ID") file=domains.json ;;
   "/zones/$CF_ACCOUNT_ID/workers/routes") file=routes.json ;;
-  "/zones/$CF_ACCOUNT_ID/dns_records?name=go.chimneys.ai"|"/zones/$CF_ACCOUNT_ID/dns_records?name=s.chimneys.ai") file=empty.json ;;
-  "/zones/$CF_ACCOUNT_ID/dns_records?name=*.chimneys.ai") file=wildcard.json ;;
+  "/zones/$CF_ACCOUNT_ID/dns_records?name=yusea-go.invalid"|"/zones/$CF_ACCOUNT_ID/dns_records?name=s.yusea-go.invalid") file=empty.json ;;
+  "/zones/$CF_ACCOUNT_ID/dns_records?name=*.yusea-go.invalid") file=wildcard.json ;;
   "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
   "/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100"|"/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100&page=1") file=kv.json ;;
   *) deny ;;
@@ -35,12 +35,12 @@ cat "$TEST_RESPONSES/$file"
 const cases = [
   { name: 'HTTPS route', pattern: `https://${go}/*`, routeOwner: 'other', domainOwner: '', chosen: fallback },
   { name: 'HTTP route', pattern: `http://${go}/*`, routeOwner: 'other', domainOwner: '', chosen: fallback },
-  { name: 'HTTPS wildcard route', pattern: 'https://*.chimneys.ai/*', routeOwner: 'other', domainOwner: '', chosen: '' },
+  { name: 'HTTPS wildcard route', pattern: 'https://*.yusea-go.invalid/*', routeOwner: 'other', domainOwner: '', chosen: '' },
   { name: 'scheme-free route', pattern: `${go}/*`, routeOwner: 'other', domainOwner: '', chosen: fallback },
   { name: 'our route without a Custom Domain', pattern: `https://${go}/*`, routeOwner: 'dshgo-share', domainOwner: '', chosen: fallback },
-  { name: 'our existing Custom Domain', pattern: 'https://*.chimneys.ai/*', routeOwner: 'other', domainOwner: 'dshgo-share', chosen: go },
+  { name: 'our existing Custom Domain', pattern: 'https://*.yusea-go.invalid/*', routeOwner: 'other', domainOwner: 'dshgo-share', chosen: go },
   { name: 'another Custom Domain', pattern: '', routeOwner: '', domainOwner: 'other', chosen: fallback },
-  { name: 'an unrelated HTTPS route', pattern: 'https://else.chimneys.ai/*', routeOwner: 'other', domainOwner: '', chosen: go },
+  { name: 'an unrelated HTTPS route', pattern: 'https://else.yusea-go.invalid/*', routeOwner: 'other', domainOwner: '', chosen: go },
 ];
 
 it.each(cases)('keeps domain selection safe with $name', async scenario => {
@@ -76,13 +76,13 @@ it.each(cases)('keeps domain selection safe with $name', async scenario => {
     response('empty', []);
     // The hosts can already serve another Worker via wildcard DNS without
     // having their own exact-name DNS records.
-    response('wildcard', [{ name: '*.chimneys.ai', type: 'A', content: '192.0.2.20', proxied: true }]);
+    response('wildcard', [{ name: '*.yusea-go.invalid', type: 'A', content: '192.0.2.20', proxied: true }]);
     response('bucket', { name: 'dshgo-share' });
     response('kv', [{ id: account, title: 'dshgo-share-quota' }]);
     const result = await new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>(done => {
       execFile(paths[0], ['--noprofile', '--norc', join(worker, 'scripts/provision.sh'), 'check'], {
         cwd: worker, timeout: 10_000, killSignal: 'SIGKILL', env: {
-          ...clean, PATH: bin, CF_API: api, ZONE_NAME: 'chimneys.ai',
+          ...clean, PATH: bin, CF_API: api, ZONE_NAME: 'yusea-go.invalid',
           CF_ACCOUNT_ID: account, CF_KV_QUOTA_ID: account, CF_TOKEN_FILE: join(dir, 'token'),
           CF_ACCOUNT_ID_FILE: join(dir, 'absent-account'), CF_KV_QUOTA_ID_FILE: join(dir, 'absent-kv'),
           ADMIN_FILE: join(dir, 'unused-admin'), TEST_TOKEN: token, TEST_RESPONSES: responses,
@@ -106,7 +106,7 @@ it.each(cases)('keeps domain selection safe with $name', async scenario => {
     } else if (scenario.chosen !== go) {
       expect(result.stdout).toContain(`  ${go}: taken (route ${scenario.pattern})`);
     }
-    if (!scenario.chosen) expect(result.stderr).toContain('neither go.chimneys.ai s.chimneys.ai is free; stopping');
+    if (!scenario.chosen) expect(result.stderr).toContain('neither yusea-go.invalid s.yusea-go.invalid is free; stopping');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

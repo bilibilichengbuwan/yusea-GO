@@ -36,7 +36,7 @@ it('keeps fish mail bytes out of errors, quota requests, diagnostics and analyti
       return new Response(null, { status: 204 });
     }),
   });
-  const path = `https://go.chimneys.ai/api/fish/v1/${fish}/mail?debug=${proof}`;
+  const path = `https://yusea-go.invalid/api/fish/v1/${fish}/mail?debug=${proof}`;
   const post = () => worker.fetch(new Request(path, { method: 'POST', body: marker, headers: {
     'CF-Connecting-IP': ip, 'User-Agent': userAgent, Cookie: 'token=' + proof,
     Authorization: 'Bearer ' + proof, 'X-Fish-Sig': proof, 'X-Fish-Time': '1', 'X-Fish-Source': proof,
@@ -92,7 +92,7 @@ it.each([
     BLIND_MAILBOX: binding(boxFetch), FISH_MAIL_QUOTA: binding(quotaFetch),
     FISH_MAIL_LIMIT: new FakeLimiter(),
   });
-  const response = await fishMailbox(new Request(`https://go.chimneys.ai/api/fish/v1/76543210abcdeffedcba/${action}`, {
+  const response = await fishMailbox(new Request(`https://yusea-go.invalid/api/fish/v1/76543210abcdeffedcba/${action}`, {
     method, ...(method === 'POST' ? { body: 'opaque frame' } : {}),
   }), f.env);
   expect(response.status).toBe(503);
@@ -110,7 +110,7 @@ it('distinguishes request read failures from quota and mailbox failures', async 
     BLIND_MAILBOX: {} as DurableObjectNamespace,
     FISH_MAIL_LIMIT: new FakeLimiter(),
   });
-  const request = new Request('https://go.chimneys.ai/api/fish/v1/76543210abcdeffedcba/mail', { method: 'POST', body: 'opaque' });
+  const request = new Request('https://yusea-go.invalid/api/fish/v1/76543210abcdeffedcba/mail', { method: 'POST', body: 'opaque' });
   const body = new ReadableStream<Uint8Array>({
     start(controller) { controller.error(new Error('private unreadable body')); },
   });
@@ -130,7 +130,7 @@ it('does not log ordinary signature and rate rejections', async () => {
     BLIND_MAILBOX: {} as DurableObjectNamespace,
     FISH_MAIL_LIMIT: new FakeLimiter(0),
   });
-  const url = 'https://go.chimneys.ai/api/fish/v1/76543210abcdeffedcba/mail';
+  const url = 'https://yusea-go.invalid/api/fish/v1/76543210abcdeffedcba/mail';
   expect((await fishMailbox(new Request(url), f.env)).status).toBe(401);
   expect((await fishMailbox(new Request(url, { method: 'POST', body: 'opaque' }), f.env)).status).toBe(429);
   expect(log).not.toHaveBeenCalled();

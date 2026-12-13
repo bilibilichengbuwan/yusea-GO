@@ -2,7 +2,7 @@
 // Preview-image backfill helper for the two legacy Companions missing a public
 // preview PNG, using POST /api/workshop/v1/admin/submissions/<sid>/rework.
 //
-// Known targets (verified against https://go.chimneys.ai/market/workshop.json):
+// Known targets (verified against https://yusea-go.invalid/market/workshop.json):
 //   1. companion/companion-6b03fd ("小肥鱼", v1.0.0, author MAO绒绒家园)
 //      - Live2D sprite atlas only (no character/preview.png inside ZIP).
 //      - Capture a static <=512x512 PNG via App WorkshopCompanionAutoCover / Cubism stage.
@@ -26,7 +26,7 @@
 //   # Apply via admin rework (requires WORKSHOP_ADMIN_KEY):
 //   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/dshgo-share-admin.txt)" \
 //     node scripts/workshop-backfill-previews.mjs --apply \
-//     --origin https://go.chimneys.ai \
+//     --origin https://yusea-go.invalid \
 //     --item companion-6b03fd=./xiao-feiyu.png \
 //     --item companion-e0deac=./da-feiyu-small.png
 
@@ -42,7 +42,7 @@ const DEFAULT_TARGETS = ['companion-6b03fd', 'companion-e0deac'];
 
 const { values } = parseArgs({
   options: {
-    origin: { type: 'string', default: 'https://go.chimneys.ai' },
+    origin: { type: 'string', default: 'https://yusea-go.invalid' },
     item: { type: 'string', multiple: true, default: [] },
     sid: { type: 'string', multiple: true, default: [] },
     version: { type: 'string', multiple: true, default: [] },

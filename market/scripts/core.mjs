@@ -13,7 +13,7 @@ import { scanOhos, ohosSummary } from './ohos-scan.mjs';
 export const MAX_BYTES = 50 * 1024 * 1024;
 export const PACKUMENT_MAX_BYTES = 25 * 1024 * 1024;
 export const REGISTRY = 'https://registry.npmjs.org/';
-export const INDEX_URL = 'https://go.chimneys.ai/market/index.json';
+export const INDEX_URL = 'https://yusea-go.invalid/market/index.json';
 export const NATIVE_SURFACES = [
   'composer.actions',
   'message.actions',
@@ -280,7 +280,7 @@ export function makeIndex(rows) {
   }
   const index = {
     format: 1,
-    title: { zh: 'DSH Go 插件市场', en: 'DSH Go plugins' },
+    title: { zh: 'yusea-GO 插件市场', en: 'yusea-GO plugins' },
     metadata: { categories, ...(Object.keys(labels).length ? { labels } : {}) },
     plugins: rows.map(({ entry, report }) => ({
       name: entry.name,

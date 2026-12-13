@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-const defaults = ['https://go.chimneys.ai', 'https://go.dshtui.com'];
+const defaults = ['https://yusea-go.invalid', 'https://go.dshtui.com'];
 // Reuse one lookup instead of opening a new mailbox object on every run.
 const fishId = '00000000000000000000';
 const check = (ok, message) => { if (!ok) throw new Error(message); };

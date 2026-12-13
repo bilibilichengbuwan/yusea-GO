@@ -65,7 +65,7 @@ void main() {
     );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    const code = 'https://go.chimneys.ai/f#invite';
+    const code = 'https://yusea-go.invalid/f#invite';
     await tester.enterText(find.byType(TextField), code);
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();

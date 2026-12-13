@@ -132,7 +132,7 @@ describe('Node Wrangler configuration', () => {
     const newline = output.indexOf('\n'), path = output.slice(0, newline), result = JSON.parse(output.slice(newline + 1));
     expect(result.account_id).toBe('b'.repeat(32));
     expect(result.kv_namespaces.find((entry: { binding: string }) => entry.binding === 'QUOTA').id).toBe('c'.repeat(32));
-    expect(result.routes).toEqual([{ pattern: 'go.chimneys.ai', custom_domain: true }, { pattern: 'go.dshtui.com', custom_domain: true }]);
+    expect(result.routes).toEqual([{ pattern: 'yusea-go.invalid', custom_domain: true }, { pattern: 'go.dshtui.com', custom_domain: true }]);
     expect(result).not.toHaveProperty('analytics_engine_datasets');
     expect(existsSync(path)).toBe(false);
   });

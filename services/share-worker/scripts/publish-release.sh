@@ -5,7 +5,7 @@
 #
 #   R2       beta/<version>/ in the dshgo-share bucket (the app's channel)
 #   dl       download/<version>/ in the public dshgo-dl bucket at DL_BASE_URL
-#            (wrangler.jsonc; https://dl.chimneys.ai/): the page's Global route, and
+#            (wrangler.jsonc; https://yusea-go.invalid/): the page's Global route, and
 #            update.json at its root for the app (releases only, not prereleases).
 #            --no-dl to leave it out
 #   run      with --run: publishes a standalone DSH Run preview build ONLY to
@@ -52,7 +52,7 @@
 #   DL_BASE_URL                default: wrangler.jsonc's; its public URL. Either empty: dl is off
 #   GH_TOKEN_FILE              optional; otherwise gh's own login
 #   CHANGELOG                  default ../../docs/changelog.md
-#   BETA_ORIGIN                default https://go.chimneys.ai
+#   BETA_ORIGIN                default https://yusea-go.invalid
 #   R2_LOCAL_PERSIST           local testing: write R2 into this `wrangler dev --persist-to` dir
 #   DL_LOCAL_ROOT              local testing: the dl bucket is this directory (served at DL_BASE_URL)
 #   GITHUB_DOWNLOAD_BASE       local testing: where the release's public files are
@@ -122,7 +122,7 @@ source scripts/cloudflare.sh
 # The Worker's own settings, so the script and the page agree on the routes.
 wrangler_var() { wrangler_json | jq -r --arg k "$1" '.vars[$k] // ""'; }
 
-ORIGIN=${BETA_ORIGIN:-https://go.chimneys.ai}
+ORIGIN=${BETA_ORIGIN:-https://yusea-go.invalid}
 BUCKET=dshgo-share
 REPO=ccch1mneyyy/dsh-go
 GITHUB_DOWNLOAD_BASE=${GITHUB_DOWNLOAD_BASE:-https://github.com/$REPO/releases/download}
@@ -197,7 +197,7 @@ if [[ $RUN_MODE == 1 ]]; then
     die "--run needs a DSH Run dist built with release_assets.py --channel run (got channel='${MANIFEST_CHANNEL:-release}', arm64='$ARM64')"
 else
   [[ "$MANIFEST_CHANNEL" != "run" && "$ARM64" != dsh-run-* ]] ||
-    die "$DIST is a DSH Run build; pass --run so it cannot overwrite the DSH Go release channel"
+    die "$DIST is a DSH Run build; pass --run so it cannot overwrite the yusea-GO release channel"
 fi
 
 # Every file SHA256SUMS lists (the APKs, the patches): there, with that SHA-256 …
@@ -403,7 +403,7 @@ ROUTES=(global)
 [[ $DL_ON == 1 ]] && ROUTES+=(dl)
 [[ $CN_ON == 1 ]] && ROUTES+=(cn)
 [[ $GITHUB == 1 ]] && ROUTES+=(github)
-echo "DSH Go $VERSION ($FULL): ${FILES[*]}"
+echo "yusea-GO $VERSION ($FULL): ${FILES[*]}"
 echo "routes: ${ROUTES[*]}$([[ $DL_ON == 1 ]] && echo " (dl: $DL_BUCKET, $DL_BASE_URL)")$([[ $CN_ON == 1 ]] && echo " (China: $CN_PROVIDER $CN_BUCKET, $CN_BASE_URL)")"
 [[ $DRY == 1 ]] && echo "dry run: nothing is uploaded, downloaded or changed"
 
@@ -451,7 +451,7 @@ $HELPERS_ZH 供自动更新与校验使用，无需手动下载。GitHub 自动�
 
 $HELPERS_EN support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.
 
-⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/$REPO) 支持一下 · Like DSH Go? [Star the repository](https://github.com/$REPO) — it really helps.
+⭐ 喜欢 yusea-GO 的话，[给仓库点个 Star](https://github.com/$REPO) 支持一下 · Like yusea-GO? [Star the repository](https://github.com/$REPO) — it really helps.
 
 NOTES
 cat "$TMP/notes.md" >>"$TMP/gh-notes.md"
@@ -646,7 +646,7 @@ if [[ $GITHUB == 1 ]]; then
   if [[ -z "$info" ]]; then
     pre=()
     [[ "$VERSION" == *-* ]] && pre=(--prerelease)
-    run_gh release create "$TAG" "${GH_PATHS[@]}" --repo "$REPO" --title "DSH Go $VERSION" --notes-file "$TMP/gh-notes.md" --draft "${pre[@]}" \
+    run_gh release create "$TAG" "${GH_PATHS[@]}" --repo "$REPO" --title "yusea-GO $VERSION" --notes-file "$TMP/gh-notes.md" --draft "${pre[@]}" \
       || die "gh release create failed"
   else
     GH_DRAFT=$(jq -r 'if .isDraft then 1 else 0 end' <<<"$info")

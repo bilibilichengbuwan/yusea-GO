@@ -55,6 +55,7 @@ tooling/build-apk.sh --side --no-companion --no-star
 4. 微信连接；
 5. 品牌、文档与更新源全部切换为 yusea-GO 自有。
 
+更新源指向本仓库的 Releases，不会更新回上游版本。
 
 ## 许可证
 

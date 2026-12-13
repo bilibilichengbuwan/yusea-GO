@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # Comparing phone-control counters
 
 `tooling/phone_compare.py` uses the Python standard library to compare two synthetic-device benchmark reports or two native-task JSON exports from the developer entry. It produces before, after, delta, and percentage columns for each scenario and metric. It does not write evaluation run logs.

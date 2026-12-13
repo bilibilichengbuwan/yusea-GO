@@ -1,3 +1,5 @@
+> yusea-GO 说明：本文是内部设计/维护记录，基于上游设计整理。涉及上游在线服务（插件市场官方索引、托管分享、论坛、统计上报、鲸屿认领）的部分在基线版未启用，待按 yusea-GO 的实现重写；技术事实以源码为准。
+
 # 调试、指定设备发布与上架构建
 
 签名分发模式（`--distribution`）与 Flutter 编译模式（`--debug`/`--release`）是两个独立维度：`--distribution debug` 默认仍编 Flutter release（仅显式 `--debug` 切调试引擎）。`device` 模式不接受 Flutter debug 构建。

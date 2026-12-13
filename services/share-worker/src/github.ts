@@ -33,7 +33,7 @@ interface Entry {
 async function ask(env: Env): Promise<number | null> {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'dshgo-share (+https://go.chimneys.ai)',
+    'User-Agent': 'dshgo-share (+https://yusea-go.invalid)',
     'X-GitHub-Api-Version': '2022-11-28',
   };
   if (env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;

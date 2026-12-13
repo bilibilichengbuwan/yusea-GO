@@ -68,7 +68,7 @@
   "shellOfficialDownloadSection": "唯一官方下载渠道",
   "shellOfficialGithubRepo": "GitHub 仓库",
   "shellOfficialWebsite": "官方网站",
-  "shellOfficialAuthorSection": "作者本人主页 · {author}",
+  "shellOfficialAuthorSection": "上游项目 · {author}",
   "@shellOfficialAuthorSection": {
     "placeholders": {
       "author": {

@@ -1,5 +1,5 @@
 // HTTP client for claiming a global sequential Whale Island number & DNA
-// from `POST https://go.chimneys.ai/api/island/claim`.
+// from `POST https://yusea-go.invalid/api/island/claim`.
 //
 // Sends the zero-scope GitHub OAuth bearer token only in the Authorization
 // header and never logs or echoes credentials in exceptions or diagnostics.
